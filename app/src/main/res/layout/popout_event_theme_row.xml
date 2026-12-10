@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One team in the Event Theme chooser. Inflated by EventThemePopout, once per contender.
+     Focusable + clickable with bg_popout_item, so applyPopoutItemHighlight themes it and
+     handlePopoutDpad reaches it by tree order. The kickoff line is 13sp on purpose:
+     applyThemeToViewTree gives text <= 13sp the SECONDARY colour. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="46dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:background="@drawable/bg_popout_item"
+    android:clickable="true"
+    android:focusable="true">
+
+    <View
+        android:id="@+id/eventThemeRowChip"
+        android:layout_width="@dimen/event_theme_chip"
+        android:layout_height="@dimen/event_theme_chip"
+        android:layout_marginEnd="12dp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/eventThemeRowLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="2"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@+id/eventThemeRowKickoff"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#8E8E93"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/eventThemeRowCheck"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="8dp"
+        android:src="@drawable/ic_check"
+        android:contentDescription="Current"
+        android:visibility="gone" />
+</LinearLayout>

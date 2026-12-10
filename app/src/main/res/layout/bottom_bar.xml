@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native bottom bar shown in portrait widgets mode in place of the
+     left sidebar. Mirrors sidebar_strip.xml in content (same buttons),
+     laid out horizontally. System controls (music/camera/volume/
+     brightness/hamburger) sit at the left; view-switcher buttons
+     (calendar/chores/rewards/location/home assistant) sit at the
+     right, per the portrait-mode design call. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottomBarRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:visibility="gone"
+    android:clickable="false"
+    android:focusable="false">
+
+    <!-- The actual bar panel — fixed 69dp tall to match sidebar's
+         control-strip width. 8dp side margin matches the sidebar's
+         8dp top/bottom margin for visual symmetry. -->
+    <LinearLayout
+        android:id="@+id/bottomBarPanel"
+        android:layout_width="match_parent"
+        android:layout_height="69dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_sidebar_strip"
+        android:elevation="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+        <!-- ── System controls (left) — order: Hamburger / Brightness /
+             Volume / Camera / Music. Mirrors the sidebar's bottom-to-top
+             stacking when read from the start edge inward. ──────────── -->
+
+        <FrameLayout
+            android:id="@+id/bottomBarBtnHamburger"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/bottomBarIconHamburger"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_hamburger"
+                android:contentDescription="Menu" />
+        </FrameLayout>
+
+        <!-- Kid tablet: mirrors sidebarBtnKidMenu / sidebarBtnKidSwitcher (BottomBarController.syncFromSidebar). -->
+        <!-- Icons: IU's designed ic_sidebar_my_stuff / ic_sidebar_person (A, 9c6be2dc). Repointed, never
+             overwritten: ic_grid / ic_view_family_cards stay the rotator's (RotatorViewStrip, WidgetIconRegistry).
+             The ACTING person's initial in their own color is mirrored since S2 (KS-R10, 10-19; was "still owed");
+             Kotlin has no member-color source yet. Keep this layout and its twin in step. -->
+        <!-- Dashie Kids only: mirrors sidebarBtnKidHome (BottomBarController.syncFromSidebar). -->
+        <FrameLayout
+            android:id="@+id/bottomBarBtnKidHome"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/bottomBarIconKidHome"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sidebar_home"
+                android:contentDescription="Home" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/bottomBarBtnKidMenu"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/bottomBarIconKidMenu"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sidebar_my_stuff"
+                android:contentDescription="My stuff" />
+        </FrameLayout>
+        <!-- R5 (John 2026-10-11): the kid clock + weather, mirrored from sidebarKidClock / sidebarKidWeather
+             (BottomBarController.syncFromSidebar). GONE unless the kid chrome is on. RIGHT of the kid menu button
+             (John 2026-10-20, Kids on the Fire, item 10: "Portrait bottom bar: main menu on the LEFT, time to its
+             right"); it was the first child, left of everything. -->
+        <LinearLayout
+            android:id="@+id/bottomBarKidClockGroup"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextClock
+                android:id="@+id/bottomBarKidClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="h:mm"
+                android:format24Hour="H:mm"
+                android:textSize="20sp"
+                android:fontFamily="@font/fredoka_bold"
+                android:includeFontPadding="false" />
+            <TextView
+                android:id="@+id/bottomBarKidWeather"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:maxLines="1" />
+        </LinearLayout>
+
+
+        <FrameLayout
+            android:id="@+id/bottomBarBtnBrightness"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/bottomBarIconBrightness"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_brightness"
+                android:contentDescription="Brightness" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/bottomBarBtnVolume"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/bottomBarIconVolume"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_volume_up"
+                android:contentDescription="Volume" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/bottomBarBtnCamera"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/bottomBarIconCamera"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_videocam"
+                android:contentDescription="Cameras" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/bottomBarBtnMusic"
+            android:layout_width="50dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/bottomBarIconMusic"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_music"
+                android:contentDescription="Music" />
+        </FrameLayout>
+
+        <!-- Flex spacer pushes view-switcher buttons to the right. -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <!-- ── View switcher (right, right-justified) ─────────────── -->
+
+        <!-- The PAGE buttons are not written here: BottomBarViewButtons inflates one
+             (bottom_bar_view_button.xml) per SidebarStripView.PAGE_VIEWS entry, the strip's own list,
+             so a page added to the strip shows in portrait too (A, John 11-16). -->
+        <LinearLayout
+            android:id="@+id/bottomBarViewButtons"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal" />
+
+        <!-- Kid tablet person switcher, the RIGHT end of the bar in a colored circle (John, 2026-09-28:
+             "bottom right (portrait)"; the landscape twin is the TOP of sidebar_strip.xml). -->
+        <FrameLayout
+            android:id="@+id/bottomBarBtnKidSwitcher"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_kid_switcher_circle"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/bottomBarIconKidSwitcher"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sidebar_person"
+                android:contentDescription="Switch person" />
+            <!-- S2 (KS-R10, O approved 10-19): the acting kid's initial, mirrored from sidebarKidSwitcherInitial
+                 (BottomBarController.syncKidChrome). GONE until a person is known; the generic icon shows instead. -->
+            <TextView
+                android:id="@+id/bottomBarKidSwitcherInitial"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="24sp"
+                android:fontFamily="@font/fredoka_bold"
+                android:includeFontPadding="false"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+</FrameLayout>

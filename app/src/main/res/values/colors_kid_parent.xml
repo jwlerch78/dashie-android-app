@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kid tablet Parents page (KidTabletParentSchema; John 10-14: navy, to tell it apart from the kid pages). One look
+     in both themes, like the kid pages: these are not theme tokens. Values are the mock-up's own. -->
+<resources>
+    <color name="kidparent_navy">#1E2A4A</color>
+    <color name="kidparent_ink">#0B1226</color>
+    <color name="kidparent_text">#241C15</color>
+    <color name="kidparent_subtext">#6B5D4F</color>
+    <color name="kidparent_detail">#8A7D6F</color>
+    <color name="kidparent_on_navy">#FFFFFF</color>
+    <color name="kidparent_on_navy_soft">#E6EBF7</color>
+    <color name="kidparent_on_navy_muted">#AEB8D4</color>
+    <color name="kidparent_strip">#14FFFFFF</color>
+    <color name="kidparent_strip_border">#4C5A82</color>
+    <color name="kidparent_tile">#FFFFFF</color>
+    <color name="kidparent_locked_bg">#EFEAFC</color>
+    <color name="kidparent_locked">#4A3A8A</color>
+    <color name="kidparent_update_bg">#E3F0FB</color>
+    <color name="kidparent_update">#2F6DA8</color>
+    <color name="kidparent_done">#3E9B5A</color>
+    <color name="kidparent_alert_bg">#FFF4D6</color>
+    <color name="kidparent_alert_text">#4A3F33</color>
+    <color name="kidparent_yellow">#F8C93D</color>
+    <color name="kidparent_avatar">#7FB3E0</color>
+    <color name="kidparent_dot">#E5484D</color>
+    <color name="kidparent_icon_reload">#3E9B5A</color>
+    <color name="kidparent_icon_gear">#5B6478</color>
+    <color name="kidparent_icon_exit">#B5430B</color>
+    <color name="kidparent_icon_tasks">#C9771C</color>
+    <color name="kidparent_icon_delete">#8A2A2A</color>
+    <!-- The kid lock sheet (KidLockSheetDialog; mock-ups V3LockSheet / V3LockOff). -->
+    <color name="kidlock_sheet">#FFFDF8</color>
+    <color name="kidlock_track_border">#D8D0C4</color>
+    <color name="kidlock_pill_border">#C9C2B8</color>
+    <color name="kidlock_unlock_sub">#E3F4E8</color>
+    <!-- Dashie Kids Settings (SettingsAppearance.KIDS_CARD): the line between rows of one card. -->
+    <color name="kids_settings_separator">#EFE7DA</color>
+</resources>

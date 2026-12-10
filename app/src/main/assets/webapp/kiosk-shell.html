@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Base URL ensures CSS/JS assets load from virtual overlay URL even when
+       shell is served at HA origin for same-origin iframe access -->
+  <base href="http://dashie-kiosk-overlay.local:8099/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Kiosk</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/kiosk-shell.css">
+  <link rel="stylesheet" href="css/weather-overlay.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+
+  <!-- ── FIRST-FRAME ZOOM PAINTER — GitHub #21 item 3, kiosk half ──────────────────────
+       A reporter saw the dashboard "reset its zoom" on boot. Kotlin's apply was moved earlier
+       (MainKioskController.applyInitialDashboardZoom, 94b17bf25), which fixes the custom-URL page
+       where Kotlin is the only applier — but NOT this one. In kiosk mode the shell applies the
+       zoom itself, from inside dist/kiosk-shell.bundle.js, and a ~624 KB module cannot run before
+       the first paint. So the page is painted at 100 % and then snaps, which reads as a reset
+       rather than as a late apply. Nothing downstream can fix that: by the time any module runs,
+       the unzoomed frame has already been shown.
+
+       Inline and synchronous ON PURPOSE. It must beat the first paint, so it cannot be a module,
+       cannot be deferred, and cannot live in the bundle. css/kiosk-shell.css already consumes
+       --dashboard-zoom with a fallback of 1 (:24, :57, :79), so setting the variable here is the
+       whole fix; the iframes size off it.
+
+       ⚠️ THIS IS A DELIBERATE SECOND READER of 'dashie-dashboard-zoom' — a hand-mirror under
+       standing rule 1, kept because the seam cannot be shared: the authoritative apply is a module
+       and the point is to act before modules exist. It is bounded on purpose. It is a FAST PATH
+       ONLY: it reads localStorage and sets the variable, nothing else. It does NOT set
+       data-dashboard-zoom (Kotlin's bookkeeping, which decides the HA-iframe reload) and it does
+       NOT fall back to DashieNative.getDashboardZoom(). js/kiosk-shell.js:126 remains the
+       authoritative apply and re-applies the same value a moment later, so this can only ever be
+       EARLY, never DIFFERENT. What is duplicated is the key name, the 10-300 clamp and the /100 —
+       change any of the three and you must change both ends. The other end says so too. -->
+  <script>
+    try {
+      var z = parseInt(localStorage.getItem('dashie-dashboard-zoom'), 10);
+      if (z) {
+        document.documentElement.style.setProperty('--dashboard-zoom', Math.max(10, Math.min(300, z)) / 100);
+      }
+    } catch (e) { /* localStorage blocked — js/kiosk-shell.js:126 still applies it, just later */ }
+  </script>
+</head>
+<body>
+  <!-- HA content area (URL set by Kotlin via evaluateJavascript) -->
+  <!-- D-720: microphone/camera so HA call and camera cards work (John 11-30: "HA surfaces only"). -->
+  <iframe id="ha-content" allowfullscreen allow="fullscreen; autoplay; encrypted-media; microphone; camera"></iframe>
+
+  <!-- Custom URL content area (hidden by default, shown when useCustomUrl is enabled) -->
+  <!-- 🔴 D-728: NO microphone/camera here, DELIBERATELY - do not "tidy" this allow to match #ha-content.
+       This frame loads a user-typed URL, and onPermissionRequest (DashieWebChromeClient) grants every
+       request unconditionally, so this missing allow is the ONLY thing keeping an arbitrary page off the
+       camera and mic of a wall display. John 11-30: "leave custom URLs refused". -->
+  <iframe id="custom-content" style="display:none" allowfullscreen allow="fullscreen; autoplay; encrypted-media"></iframe>
+
+  <!-- Headless services (timers, voice, AI) — JS runs, no visual rendering -->
+  <iframe id="dashie-overlay" src="kiosk-services.html" style="display:none" tabindex="-1"></iframe>
+
+  <script type="module" src="dist/kiosk-shell.bundle.js"></script>
+</body>
+</html>

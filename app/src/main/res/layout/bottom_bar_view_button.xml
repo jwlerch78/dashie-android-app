@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One portrait bottom-bar PAGE button, inflated once per SidebarStripView.PAGE_VIEWS entry by
+     halite/orientation/BottomBarViewButtons.kt (A, John 11-16). The icon and its description are copied
+     from the strip's own icon at sync time, so this template names no page. Styled as the five hand-written
+     buttons it replaces were: 50dp wide, 30dp icon, 4dp active indicator, 8dp start margin. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="50dp"
+    android:layout_height="match_parent"
+    android:layout_marginStart="8dp"
+    android:background="@drawable/bg_sidebar_button"
+    android:clickable="true"
+    android:focusable="true"
+    android:visibility="gone">
+
+    <ImageView
+        android:id="@+id/bottomBarPageIcon"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_gravity="center" />
+
+    <!-- Shown only where the strip's page has a badge (Home Assistant's sign-in warning). -->
+    <ImageView
+        android:id="@+id/bottomBarPageBadge"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="6dp"
+        android:src="@drawable/ic_weather_warning"
+        app:tint="#FFA800"
+        android:contentDescription="Sign-in required"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/bottomBarPageIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_gravity="bottom"
+        android:background="@color/dashie_orange"
+        android:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Amazon IAP purchase dialog. AMAZON FLAVOR ONLY — this file lives in src/amazon/res so it
+  is compiled into no other APK. That is deliberate and it is the same argument Phase 2f
+  made about Chickadee: a LAYOUT IS SURFACE. A Play-store build carrying a layout that
+  offers an Amazon subscription is both dead weight and a policy smell in the other
+  direction, and R8 does not strip referenced resources.
+
+  🔴 D-PAD FIRST, not as an afterthought. The 08-31 rejection's SECOND finding was a
+  Control Center toggle a Fire TV remote could not reach. This dialog ships to those same
+  remotes: every actionable row is a real focusable Button, ordered top-to-bottom, and the
+  primary action takes focus on show (see AmazonIapPurchaseDialog).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/settings_container_bg"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/textAmazonSubTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/settings_text_header"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:text="Subscribe to Dashie" />
+
+    <TextView
+        android:id="@+id/textAmazonSubBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/settings_text_value"
+        android:textSize="15sp" />
+
+
+    <TextView
+        android:id="@+id/textAmazonSubStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/settings_text_value"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- ONE BUTTON PER TERM. Their labels carry the SDK's formatted price and are set at
+         runtime — there is deliberately no price string anywhere in this file, because
+         prices differ by marketplace and change without us, and a hardcoded one is exactly
+         the literal a monetization scan reads (amendment ③). The placeholder text is a
+         period name, not a price, so a failure to load leaves no number on screen. -->
+    <!--
+      🔴 THE BUTTONS PAINT THEMSELVES, LIKE EVERY OTHER DASHIE MODAL'S DO — and two builds
+      were spent learning that the theme route cannot get there (2026-09-09).
+
+      `view_trial_expired.xml` is the surface John pointed at when he said "we have a lot of
+      other similar modals, we need to use the same UI for these", and it does NOT theme its
+      buttons: it sets `@drawable/button_primary` (filled orange, white text) and
+      `@drawable/button_border` (outlined) explicitly, per button. That is the house
+      convention, and this dialog was the only one not following it. Using the same two
+      drawables IS the share (standing rule 1) — and it makes the two surfaces identical,
+      which is the actual request.
+
+      WHY NOT A THEME, measured rather than argued, on the device, twice:
+        · `8be5a646` themed the BUILDER          → window fixed, buttons unchanged (John)
+        · `54924698` inflated from the DIALOG    → still unchanged, and the log line it added
+          said why in one line: `dialog inflated by Button factory`. Not MaterialButton, not
+          even AppCompatButton — a RAW `android.widget.Button`, because an AppCompatDialog
+          installs its view factory when its content is created, which has not happened yet
+          at `dialog.layoutInflater`. My own comment claimed the opposite with confidence.
+        ⇒ a drawable is not a fallback here, it is the correct mechanism for this codebase.
+
+      ⚠️ `android.widget.Button` SPELLED OUT, not `<Button>`, and this is load-bearing rather
+      than stylistic: `MaterialButton` THROWS on `android:background` ("MaterialButton does
+      not support android:background"). Today the raw inflater makes that unreachable — but
+      the whole point is that which inflater runs has now surprised us twice. The fully
+      qualified name pins the class so a future theme change cannot turn a styling tweak into
+      a crash in the purchase path. `view_trial_expired.xml:49` already does exactly this for
+      its own primary button.
+    -->
+    <android.widget.Button
+        android:id="@+id/buttonAmazonSubscribeMonthly"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        android:background="@drawable/button_primary"
+        android:textColor="#FFFFFF"
+        android:text="Monthly" />
+
+    <android.widget.Button
+        android:id="@+id/buttonAmazonSubscribeAnnual"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:focusable="true"
+        android:background="@drawable/button_primary"
+        android:textColor="#FFFFFF"
+        android:text="Annual" />
+
+    <!-- Secondary actions take the outlined treatment, same as the trial-expired overlay's
+         "Continue with Home Assistant Only" / "Exit Dashie". Restore is deliberately NOT a
+         primary: it is the recovery path, not the thing we are asking the customer to do. -->
+    <android.widget.Button
+        android:id="@+id/buttonAmazonRestore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:focusable="true"
+        android:background="@drawable/button_border"
+        android:textColor="@color/text_primary"
+        android:text="Restore my purchase" />
+
+    <android.widget.Button
+        android:id="@+id/buttonAmazonCancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:focusable="true"
+        android:background="@drawable/button_border"
+        android:textColor="@color/text_primary"
+        android:text="Not now" />
+</LinearLayout>

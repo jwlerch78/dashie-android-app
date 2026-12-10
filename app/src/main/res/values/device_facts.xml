@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hardware facts that cannot be asked of the device, because its ROM answers wrongly.
+
+  🔴 Each entry is a LAST RESORT. A probe is always preferable; this file exists only where
+  every available probe reads a fiction. Adding a SKU here must be one line of DATA, never a
+  code change — the fleet is heading to ~500 units across CnHopeStar, AVIC/Levinko, ELC,
+  MultiGold and Kingtop, and a code list would mean an APK release per vendor SKU forever.
+-->
+<resources>
+    <!--
+      Devices with NO BATTERY whose ROM reports one anyway (D-281 / K4).
+
+      John, verbatim 2026-10-16: "there is no battery. it's plugged into the wall."
+
+      🔑 WHY NO PROBE WORKS HERE, measured on the KF2150 before this list was accepted — the
+      fake is COMPLETE and SELF-CONSISTENT, so every software reading agrees with it:
+        dumpsys battery        present:true  level:100  status:FULL  Li-ion
+        sysfs battery/uevent   PRESENT=1  CAPACITY=87  STATUS=Discharging  HEALTH=Good
+                               CHARGE_FULL=2946000  CHARGE_COUNTER=2563020  CYCLE_COUNT=1
+      ⚠️ Two traps for anyone who re-opens this, both of which caught me:
+        • CHARGE_COUNTER/CHARGE_FULL = 87.00% matches CAPACITY exactly — but CAPACITY is
+          COMPUTED from the counter, so that is ONE value shown twice, not corroboration.
+          The exactness is the evidence of dependence, not of truth.
+        • CURRENT_NOW=600 is µA = 0.6 mA — three orders of magnitude too low for a running
+          tablet. Convert the units before citing a number as "live".
+      And HW measured CHARGE_COUNTER byte-identical across an hour while reporting
+      "Discharging" — a real cell at any plausible draw would have moved it ~10%.
+
+      ⚠️ ONLY SKUs WITH A READING GO HERE. "KTE" was named to me as a candidate but I have no
+      model string for it, and a wrong entry HIDES A REAL BATTERY on a device nobody checked —
+      the costlier direction. Add it when someone reads `Build.MODEL` on one.
+      Matched case-insensitively against Build.MODEL by BatteryPresence.kt.
+    -->
+    <string-array name="models_without_battery">
+        <item>KF2150</item>
+    </string-array>
+</resources>

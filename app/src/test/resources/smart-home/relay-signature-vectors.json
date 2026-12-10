@@ -1,0 +1,64 @@
+{
+  "_comment": "PROPOSED /relay signature vectors (HC + U 10-15; camera ref added the same day), from gen_relay_signature_vectors.py, an independent Python implementation. TEST KEYS ONLY. A reader builds every message_utf8 ITSELF from the fields and the SDPs (hashing the SDP bytes exactly as given) and must get exactly that string. Then each `sig` must verify, and each `must_fail_*` sig must NOT verify over the message named beside it.",
+  "status": "PROPOSED: no Android verifier or tablet signer is built yet (relay structure in O's review)",
+  "offer": {
+    "device_id": "vector-phone-01",
+    "nonce": "vector-relay-nonce-0123456789",
+    "ts": 1800000000000,
+    "camera_ref": "cam:garage",
+    "offer_sdp_utf8": "v=0\r\no=- 4611731400430051336 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=mid:0\r\na=recvonly\r\na=fingerprint:sha-256 AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB\r\na=setup:actpass\r\na=rtpmap:96 H264/90000\r\n",
+    "offer_sdp_sha256": "6c214c1b2e03c7b2eee6f12b921a7fc474f23ed688dbee1607ffda81d2eff3af",
+    "message_utf8": "dashie-home-v1\nPOST /relay\nvector-phone-01\nvector-relay-nonce-0123456789\n1800000000000\n6c214c1b2e03c7b2eee6f12b921a7fc474f23ed688dbee1607ffda81d2eff3af\ncam:garage",
+    "p256_ecdsa": {
+      "alg": "P256_ECDH_ECDSA",
+      "public_spki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEbeGqPU4QUpfR8yPJsPyHT2L/f9N9PnD/Dgf8UzO8R8QjeOXez8Q0S8ArIu7w0TsgAm6zjhH7eLQ+f0vh0e50NQ==",
+      "sig": "MEUCIGUsiOf4Y9R5RvxdUGjjz7tT2AJxOpiCIXjc3T95BUoDAiEAiHWRcUsNrA0ybePXkamhj+P8n9oUTiMkN4dR4V+ydsE="
+    },
+    "rsa_pss": {
+      "alg": "RSA_OAEP_2048",
+      "public_spki": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnQcDfQ0wb02Fra0lkysPJsVf5dnMUHekslCoxPsay7rUEA806cB+pPKJqTYlRpP6X9gR1uzVB7hkMkchUAJS0MAnIgVccwRZEZXgg/OUA7wm7MOQeQFaWb4tRLppRVwvAATSM40GSKKJQJOx0MWCyKc6WY42OpL2ClE8E5iKl/iko0cm5QIL6e0QnRK0EGwjzfX/ZwYvfAbHtX9r2h1sbDWtkNbaQWHYwXU6b4nnBzUzSfkZOaWfqc8Xv92miXNMmV5+jr2KpI8gAoVJzYl7AcgvnliO8QX3LEvWJ355MmC+wZG4r8JHKhFJB+iryKJdN5AnfFkTYZ/sMgemo6yr/QIDAQAB",
+      "sig": "OfO66ngf/lRThnX+Rtr01cQHPYhdpqMp76rst/26BIJ+yUYsv4kV7UyWlSFAII2G8WCQQg0j1dlACwLWRxmWgbZvOHGbU0M3npdNCWj+sqBayQu7c4tXwOZNqg7Bgc9siGGnVLFRdaTq0XaxOdmPQwHkw7Q/1e1gYYx2M/zdUYJDoYVCq25yN3RkBaow3OF7s4EI6yJP2nfEbOK8AUYCUi362sI9oSMd4RVEqfJiquUlNDRxPCAxcquxPYZ0uVFO9BwMJdaQlrCHR1XYyD/TIslo1r9g060PJsLmbLhaO/otZgKT5xcNxX7VdIuwl4830ilqTWtEKQfOaGYMV/N4AA=="
+    },
+    "substituted": {
+      "_comment": "the same fields, another DTLS fingerprint in the SDP: both offer sigs must NOT verify here",
+      "offer_sdp_utf8": "v=0\r\no=- 4611731400430051336 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=mid:0\r\na=recvonly\r\na=fingerprint:sha-256 CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD:CD\r\na=setup:actpass\r\na=rtpmap:96 H264/90000\r\n",
+      "offer_sdp_sha256": "8dbeb24d85b552b036fdfb4e528c57527a94fc9898c641e80bf5ed645ec353f6",
+      "message_utf8": "dashie-home-v1\nPOST /relay\nvector-phone-01\nvector-relay-nonce-0123456789\n1800000000000\n8dbeb24d85b552b036fdfb4e528c57527a94fc9898c641e80bf5ed645ec353f6\ncam:garage"
+    },
+    "another_camera": {
+      "_comment": "the same offer naming another camera: both offer sigs must NOT verify here",
+      "camera_ref": "cam:nursery",
+      "message_utf8": "dashie-home-v1\nPOST /relay\nvector-phone-01\nvector-relay-nonce-0123456789\n1800000000000\n6c214c1b2e03c7b2eee6f12b921a7fc474f23ed688dbee1607ffda81d2eff3af\ncam:nursery"
+    },
+    "feeds_signed": {
+      "_comment": "the p256 key's /feeds signature over the same device_id/nonce/ts: verifies over message_utf8 here (control), must NOT verify over offer.message_utf8 (bad_signature)",
+      "message_utf8": "dashie-home-v1\nPOST /feeds\nvector-phone-01\nvector-relay-nonce-0123456789\n1800000000000",
+      "p256_ecdsa_sig": "MEUCIHHy6xZnTbjVDYy62DRQOV1GKhcplfR/MiBeDkbZnL9oAiEAoVZne3CNbCEiRA+Q4tA3xvK6GYcOc+fvDiQ0BNIgYtk="
+    }
+  },
+  "answer": {
+    "tablet_device_id": "vector-tablet-01",
+    "offer_nonce": "vector-relay-nonce-0123456789",
+    "ts": 1800000000420,
+    "camera_ref": "cam:garage",
+    "answer_sdp_utf8": "v=0\r\no=- 7300000000000000001 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=mid:0\r\na=sendonly\r\na=fingerprint:sha-256 EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF:EF\r\na=setup:active\r\na=rtpmap:96 H264/90000\r\n",
+    "answer_sdp_sha256": "6f0580da656500369d32e1929143e2648f5e6ebfe58950897276c14a21d9ff4e",
+    "message_utf8": "dashie-home-v1\nANSWER /relay\nvector-tablet-01\nvector-relay-nonce-0123456789\n1800000000420\n6c214c1b2e03c7b2eee6f12b921a7fc474f23ed688dbee1607ffda81d2eff3af\n6f0580da656500369d32e1929143e2648f5e6ebfe58950897276c14a21d9ff4e\ncam:garage",
+    "rsa_pss": {
+      "alg": "RSA_OAEP_2048",
+      "public_spki": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoU6q3ubfP/JMvVLlbb+vnm3zbJOWRh8CU41sNwsHASuuZcLaZMiUclLgL0U3WC3dPak6fcpYA2u6sEgFHw+458WZ1fPR/VNgM8fb2CIpO40/yQqS1qlxdMNWMXsrKFXKFSRstzf3Y9N1O8JZVkFA6Rimr00SUNTc0biS9iPl9Amtl2HBGBjiYI7jwj/Ls1xJxpKFWID12tRh/9d9PTdxtxYtPMEqMVBd6kcv2Shb6mhmFl3/IjmCxpTC2p+tiaSNIEs9mBE3Ywc0jviPNCXkdwo/E5+XOiHm9ZO++t00tmSKLQPhQnhGXLPdbk/dpdbCbkU9j87yCT4tLyDBnVc9mQIDAQAB",
+      "sig": "jb6RZAqbiGP0MocoIIbwTvD3SKiaQDNJjQ5XEpGXQmDC+vq4RfEuQQK/kDEgPw/14G/YVo5KCqWn9P++dvrVvzbG6/H9DxKMsgPu2ynBS+eksGeHjYnsah82F1JkCeiBtnkl38MMglWyN326WJJ2PmD5DUa50kUgyvGkTvXzzKbxkZEUoNEnHGqY2/01EkpD23+I0OyYUOHLkmT0nf30t8ZF0nSujGnrZ1pxJzBSctwxPI/8gHS/MvByjsDlEuFTPyIqgoDhXq5xXHS+oPyswbeqPkllZlyXWaHDbYQVIBKpAgpkD89pX7KwVwefwThtOw+UE38PqvSAb3uG5DSlVg=="
+    },
+    "for_another_offer": {
+      "_comment": "the same answer, built for an offer with a different SDP: the sig must NOT verify here",
+      "offer_sdp_utf8": "v=0\r\no=- 4611731400430051337 2 IN IP4 127.0.0.1\r\ns=-\r\nt=0 0\r\na=group:BUNDLE 0\r\nm=video 9 UDP/TLS/RTP/SAVPF 96\r\nc=IN IP4 0.0.0.0\r\na=mid:0\r\na=recvonly\r\na=fingerprint:sha-256 AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB:AB\r\na=setup:actpass\r\na=rtpmap:96 H264/90000\r\n",
+      "message_utf8": "dashie-home-v1\nANSWER /relay\nvector-tablet-01\nvector-relay-nonce-0123456789\n1800000000420\nacc15608936e72850b93f90b9cd6c6a60fb7e69a626bcab28c690271f2522c55\n6f0580da656500369d32e1929143e2648f5e6ebfe58950897276c14a21d9ff4e\ncam:garage"
+    },
+    "another_camera": {
+      "_comment": "the same answer naming another camera: the sig must NOT verify here",
+      "camera_ref": "cam:nursery",
+      "message_utf8": "dashie-home-v1\nANSWER /relay\nvector-tablet-01\nvector-relay-nonce-0123456789\n1800000000420\n6c214c1b2e03c7b2eee6f12b921a7fc474f23ed688dbee1607ffda81d2eff3af\n6f0580da656500369d32e1929143e2648f5e6ebfe58950897276c14a21d9ff4e\ncam:nursery"
+    },
+    "must_fail_offer_sig_as_answer": "offer.p256_ecdsa.sig must NOT verify over answer.message_utf8"
+  }
+}

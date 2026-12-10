@@ -1,0 +1,261 @@
+{
+  "_generated": {
+    "by": "scripts/gen-team-page-fixture.mjs",
+    "from": "js/data/sports/youth-team-page-bridge.js, driven through js/data/sports/team-page-fixture.js",
+    "why": "A hand-written fixture cannot disagree with its author (trap 521). Do NOT edit by hand — run `npm run gen:team-page-fixture`. `npm run lint:team-page-fixture` fails if this file and the JS disagree."
+  },
+  "results": {
+    "getYouthTeamPage": {
+      "ok": true,
+      "page": {
+        "name": "Osceola",
+        "sub": "Warriors · Soccer",
+        "gamesKnown": true,
+        "stats": [
+          {
+            "n": "2",
+            "label": "games"
+          },
+          {
+            "n": "2",
+            "label": "still to play"
+          },
+          {
+            "n": "Nov",
+            "label": "season"
+          }
+        ],
+        "next": [
+          {
+            "mon": "Nov",
+            "day": "20",
+            "title": "@ Dunedin",
+            "sub": "Fri 6:00 PM",
+            "side": "away"
+          },
+          {
+            "mon": "Nov",
+            "day": "27",
+            "title": "vs Plant",
+            "sub": "Fri 6:00 PM",
+            "side": "home"
+          }
+        ],
+        "allGamesLabel": "See all 2 games",
+        "gamesRow": {
+          "value": "2 · 2 to play",
+          "sub": "Next: Nov 20 · @ Dunedin · Fri 6:00 PM"
+        },
+        "sections": [
+          {
+            "key": "2026-11",
+            "header": "Coming up · 2",
+            "games": [
+              {
+                "id": "e1",
+                "status": "committed",
+                "date": "2026-11-20",
+                "title": "Osceola @ Dunedin",
+                "start_time": "18:00",
+                "commits": [
+                  {
+                    "calendar_id": "g:mom",
+                    "event_id": "e1-on-g:mom"
+                  }
+                ]
+              },
+              {
+                "id": "e2",
+                "status": "committed",
+                "date": "2026-11-27",
+                "title": "Osceola vs Plant",
+                "start_time": "18:00",
+                "commits": [
+                  {
+                    "calendar_id": "g:mom",
+                    "event_id": "e2-on-g:mom"
+                  }
+                ]
+              }
+            ],
+            "played": false,
+            "rows": [
+              {
+                "mon": "Nov",
+                "day": "20",
+                "title": "@ Dunedin",
+                "sub": "Fri 6:00 PM",
+                "side": "away",
+                "dateText": "Nov 20"
+              },
+              {
+                "mon": "Nov",
+                "day": "27",
+                "title": "vs Plant",
+                "sub": "Fri 6:00 PM",
+                "side": "home",
+                "dateText": "Nov 27"
+              }
+            ]
+          }
+        ],
+        "calendars": [
+          {
+            "calendarId": "g:mom",
+            "name": "Mom",
+            "color": "#B39DFF",
+            "missing": false,
+            "countText": "2 games"
+          }
+        ],
+        "colors": {
+          "main": null,
+          "second": null
+        },
+        "caps": {
+          "removeFromCalendar": true
+        },
+        "canAddCalendar": true,
+        "spareCalendars": [
+          {
+            "calendarId": "g:dad",
+            "name": "Dad work",
+            "color": "#FF6A00"
+          }
+        ],
+        "schedule": {
+          "keepUpToDate": true,
+          "keepUpToDateLabel": "Keep up to date",
+          "statusText": "From MaxPreps · checked daily",
+          "checkNowLabel": "Check now",
+          "gameLengthLabel": "Game length",
+          "arriveEarlyLabel": "Arrive early",
+          "gameLength": null,
+          "arriveEarly": null
+        },
+        "addCalendarLabel": "＋ Add to another calendar",
+        "calendarsNote": "These are the calendars the team's games are on.",
+        "removeAll": {
+          "offered": true,
+          "label": "Remove games from all calendars",
+          "note": "The team stays. Updates stop, so nothing comes back."
+        },
+        "deleteTeam": {
+          "label": "Delete team and its games",
+          "note": "Games typed in by hand stay."
+        },
+        "prompts": {
+          "removeCalendar": {
+            "g:mom": {
+              "confirm": {
+                "title": "Take Osceola's 2 games off Mom?",
+                "message": "Its games come off this calendar only. New games from the schedule will stop going here.",
+                "confirmText": "Remove from Mom",
+                "cancelText": "Cancel",
+                "destructive": true
+              },
+              "progressTitle": "Removing from Mom"
+            }
+          },
+          "addCalendar": {
+            "chooseTitle": "Add these games to",
+            "progressTitle": {
+              "g:dad": "Adding to Dad work"
+            }
+          },
+          "removeAll": {
+            "confirm": {
+              "title": "Remove Osceola's 2 imported games?",
+              "message": "They come off every calendar they are on, and updates stop so they won't come back. Games typed in by hand stay. The team stays.",
+              "confirmText": "Remove games from all calendars",
+              "cancelText": "Cancel",
+              "destructive": true
+            },
+            "progressTitle": "Removing Osceola's games",
+            "resultTitle": "Osceola's games"
+          },
+          "deleteTeam": {
+            "confirm": {
+              "title": "Delete team and its games?",
+              "message": "Games typed in by hand stay.",
+              "confirmText": "Delete",
+              "cancelText": "Cancel",
+              "destructive": true
+            }
+          }
+        }
+      }
+    },
+    "getYouthTeamPage.noSuchTeam": {
+      "ok": false,
+      "error": "no such team"
+    },
+    "removeYouthTeamGamesFromCalendar": {
+      "ok": true,
+      "changed": true,
+      "message": "Removed 2 games from Mom. New games won't be added there.",
+      "tally": {
+        "removed": 2,
+        "alreadyGone": 0,
+        "failed": 0,
+        "total": 2,
+        "target": "ok"
+      }
+    },
+    "addYouthTeamGamesToCalendar": {
+      "ok": true,
+      "changed": true,
+      "message": "Added 2 games to Dad work.",
+      "tally": {
+        "added": 2,
+        "failed": 0,
+        "total": 2,
+        "target": "no_source"
+      }
+    },
+    "deleteYouthTeamAndGames": {
+      "ok": true,
+      "changed": true,
+      "closed": true,
+      "teams": [
+        {
+          "id": "t2",
+          "kind": "youth",
+          "name": "Other"
+        }
+      ]
+    },
+    "removeYouthTeamGamesFromCalendar.unconfirmed": {
+      "ok": false,
+      "error": "not confirmed"
+    },
+    "removeYouthTeamGamesFromCalendar.foreignCalendar": {
+      "ok": false,
+      "error": "not this account's calendar"
+    },
+    "deleteYouthTeamAndGames.unconfirmed": {
+      "ok": false,
+      "error": "not confirmed"
+    },
+    "startYouthTeamRemoveAll": {
+      "ok": true,
+      "token": "rm-1"
+    },
+    "getYouthTeamRemoveAllProgress": {
+      "ok": true,
+      "done": 2,
+      "total": 2,
+      "finished": true,
+      "message": "Removed 2 imported games from every calendar. Updates for Osceola are off, so nothing comes back.",
+      "failed": false
+    },
+    "getYouthTeamRemoveAllProgress.unknownToken": {
+      "ok": false,
+      "error": "no such run"
+    },
+    "startYouthTeamRemoveAll.unconfirmed": {
+      "ok": false,
+      "error": "not confirmed"
+    }
+  }
+}

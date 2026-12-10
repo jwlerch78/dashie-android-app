@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- item_kids_settings_choice: the track (mock-up: cream #F3ECDF, ink border). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F3ECDF" />
+    <stroke android:width="2dp" android:color="@color/kidparent_ink" />
+    <corners android:radius="18dp" />
+</shape>

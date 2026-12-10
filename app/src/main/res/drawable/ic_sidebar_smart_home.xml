@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sidebar Smart Home mark: outline house + two signal arcs. SVG Repo "home-4", John's pick 2026-11-13, plus the two
+     wave lines he asked for ("The smart home icon will need the 2 wave lines added to the top left"), hand-drawn.
+     TRANSCRIBED from dashieapp_staging artwork/icon-smart-home.svg: all three d= strings VERBATIM, viewBox 0 0 24 24
+     mapping straight onto viewportWidth/Height with no group transform. scripts/check-icon-mirrors.mjs fails on drift.
+     🔴 android:fillType="evenOdd" IS LOAD-BEARING — and the gate everyone assumed covered it DID NOT.
+     Measured 11-13 by deleting the attribute and running the test, rather than assuming: nonZero fills the DOOR
+     solid and moves the render from 1900 to 2080 opaque px of 9216 — a 2% shift that sits comfortably inside
+     SidebarSmartHomeIconRenderTest's old (>1%, <50%) bounds, so THE MUTANT PASSED. Those bounds were calibrated
+     for the previous SOLID house, where the fill rule changed nothing at all. The test now asserts the door
+     pixel directly, and that assertion is verified to red on this exact mutation.
+     The arcs are STROKED, not filled, so they carry strokeWidth/strokeLineCap rather than a fillColor.
+     Authored WHITE like every strip icon: SidebarStripView.applyTheme recolors with a PorterDuff SRC_IN filter.
+     Used by BOTH sidebar slots that open the widget: the "smart-home" button (own_button) and the "home" button
+     while the widget holds it (replace_ha, SidebarStripView.setHomeShowsSmartHome). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="0.43"
+        android:strokeLineJoin="round"
+        android:fillType="evenOdd"
+        android:pathData="M21.4498 10.275L11.9998 3.1875L2.5498 10.275L2.9998 11.625H3.7498V20.25H20.2498V11.625H20.9998L21.4498 10.275ZM5.2498 18.75V10.125L11.9998 5.0625L18.7498 10.125V18.75H14.9999V14.3333L14.2499 13.5833H9.74988L8.99988 14.3333V18.75H5.2498ZM10.4999 18.75H13.4999V15.0833H10.4999V18.75Z" />
+    <path
+        android:pathData="M4.6000000000000005 6.4A1.8 1.8 0 0 1 6.4 4.6000000000000005"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.83"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M2.1000000000000005 6.4A4.3 4.3 0 0 1 6.4 2.1000000000000005"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.83"
+        android:strokeLineCap="round" />
+</vector>

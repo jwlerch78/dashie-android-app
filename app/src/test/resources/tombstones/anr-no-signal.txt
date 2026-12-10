@@ -1,0 +1,48 @@
+# anr-no-signal.txt
+# Verbatim from prod diagnostics_reports 51e616d6-3424-42a9-896a-24dcdfec133c (device dbd9af0b, 2026-09-05T23:36:23.166987+00:00).
+# Copied by script, never retyped — a retyped tombstone loses the separator bytes, which is
+# exactly the detail the parser turns on.
+#
+# ANR thread dump — plain text, no signal anywhere in the trace section. The correct answer is
+# null. All 9 non-recovering reports in the week are this shape.
+# ─── first 40 lines of the OS TRACE section, unmodified ───
+----- pid 18574 at 2026-09-05 18:36:02 -----
+Cmd line: com.dashieapp.Dashie.sideload
+Build fingerprint: 'Amazon/quartz/quartz:11/RS8338.3339N/0030132734852:user/amz-p,release-keys'
+ABI: 'arm64'
+Build type: optimized
+Zygote loaded classes=18812 post zygote classes=3336
+Dumping registered class loaders
+#0 dalvik.system.PathClassLoader: [], parent #1
+#1 java.lang.BootClassLoader: [], no parent
+#2 dalvik.system.PathClassLoader: [/data/app/~~TwTasT-ShoQTXBwBU-2g0g==/com.dashieapp.Dashie.sideload-elmufdj-VV7vR2T4VJfggA==/base.apk:/data/app/~~TwTasT-ShoQTXBwBU-2g0g==/com.dashieapp.Dashie.sideload-elmufdj-VV7vR2T4VJfggA==/base.apk!classes3.dex:/data/app/~~TwTasT-ShoQTXBwBU-2g0g==/com.dashieapp.Dashie.sideload-elmufdj-VV7vR2T4VJfggA==/base.apk!classes2.dex], parent #1
+#3 dalvik.system.PathClassLoader: [/data/app/~~7pSGM6R1ELgFB6ViYW0UEQ==/com.amazon.webview.chromium-DmOUFxmK-P5IQYvVgsxIbQ==/base.apk], parent #1
+#4 dalvik.system.PathClassLoader: [/system/system_ext/framework/webviewext.jar], parent #1
+Done dumping class loaders
+Classes initialized: 2758 in 522.752ms
+Intern table: 43255 strong; 478 weak
+JNI: CheckJNI is off; globals=1461 (plus 95 weak)
+Libraries: /data/app/~~7pSGM6R1ELgFB6ViYW0UEQ==/com.amazon.webview.chromium-DmOUFxmK-P5IQYvVgsxIbQ==/lib/arm64/libwebviewextchromium.so /data/app/~~TwTasT-ShoQTXBwBU-2g0g==/com.dashieapp.Dashie.sideload-elmufdj-VV7vR2T4VJfggA==/base.apk!/lib/arm64-v8a/libmicrofrontend.so /data/app/~~TwTasT-ShoQTXBwBU-2g0g==/com.dashieapp.Dashie.sideload-elmufdj-VV7vR2T4VJfggA==/base.apk!/lib/arm64-v8a/libtensorflowlite_jni.so /system/lib64/libwebviewchromium_plat_support.so libFFTEm.so libandroid.so libaudioeffect_jni.so libcompiler_rt.so libdrmframework_jni.so libfos_mediacodeclogger_jni.so libicu_jni.so libjavacore.so libjavacrypto.so libjnigraphics.so libmedia_jni.so libopenjdk.so librs_jni.so librtp_jni.so libsfplugin_ccodec.so libsoundpool.so libstats_jni.so libwebviewchromium_loader.so (22)
+Heap: 39% free, 8841KB/14MB; 196616 objects
+…(GC timing histograms omitted)…
+"Signal Catcher" daemon prio=10 tid=6 Runnable
+  | group="system" sCount=0 dsCount=0 flags=0 obj=0x13c00070 self=0xb4000078a38b0800
+  | sysTid=18584 nice=-20 cgrp=default sched=0/0 handle=0x780c407cc0
+  | state=R schedstat=( 35866385 588692 5 ) utm=2 stm=1 core=2 HZ=100
+  | stack=0x780c310000-0x780c312000 stackSize=995KB
+  | held mutexes= "mutator lock"(shared held)
+  native: #00 pc 00000000004a7f1c  /apex/com.android.art/lib64/libart.so (art::DumpNativeStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, int, BacktraceMap*, char const*, art::ArtMethod*, void*, bool)+140)
+  native: #01 pc 00000000005b831c  /apex/com.android.art/lib64/libart.so (art::Thread::DumpStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, bool, BacktraceMap*, bool) const+372)
+  native: #02 pc 00000000005d5994  /apex/com.android.art/lib64/libart.so (art::DumpCheckpoint::Run(art::Thread*)+1044)
+  native: #03 pc 00000000005cf78c  /apex/com.android.art/lib64/libart.so (art::ThreadList::RunCheckpoint(art::Closure*, art::Closure*)+532)
+  native: #04 pc 00000000005ce90c  /apex/com.android.art/lib64/libart.so (art::ThreadList::Dump(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, bool)+1876)
+  native: #05 pc 00000000005cdd6c  /apex/com.android.art/lib64/libart.so (art::ThreadList::DumpForSigQuit(std::__1::basic_ostream<char, std::__1::char_traits<char> >&)+796)
+  native: #06 pc 0000000000578e80  /apex/com.android.art/lib64/libart.so (art::Runtime::DumpForSigQuit(std::__1::basic_ostream<char, std::__1::char_traits<char> >&)+288)
+  native: #07 pc 000000000058eb94  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::HandleSigQuit()+1396)
+  native: #08 pc 000000000058dabc  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::Run(void*)+476)
+  native: #09 pc 00000000000ec708  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+64)
+  native: #10 pc 000000000008c050  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64)
+  (no managed stack frames)
+"Jit thread pool worker thread 0" daemon prio=5 tid=7 Native
+  | group="system" sCount=1 dsCount=0 flags=1 obj=0x13c000e8 self=0xb400007802822c00
+  | sysTid=18585 nice=0 cgrp=default sched=0/0 handle=0x780b2edd00

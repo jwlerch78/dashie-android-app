@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Native sidebar strip: 69dp wide vertical bar with icon buttons at bottom.
+     Matches JS .dashboard-sidebar + .sidebar-control-strip layout.
+     Positioned left edge, 8dp from top/bottom for floating panel effect. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sidebarStripRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone"
+    android:clickable="false"
+    android:focusable="false">
+
+    <!-- Touch-dismiss backdrop (only visible in overlay/unpinned mode) -->
+    <View
+        android:id="@+id/sidebarBackdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#00000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="false" />
+
+    <!-- The actual strip panel -->
+    <!-- D-003b: clickable=true makes the PANEL consume anything its children
+         don't. Without it only the icon buttons consumed input, so every other
+         pixel of the strip - the ~24dp margins either side of each 54px icon,
+         the 9px gaps between rows, and (in KIOSK mode, where the view-switcher
+         buttons are GONE) the full 404px sidebarStripTopSpacer - fell straight
+         through to dashboardWebView, which is full-screen underneath. Reported
+         by gohamstergo (GitHub #3): a click on the strip armed his house alarm
+         on the HA dashboard beneath. Mouse-specific in practice because a
+         finger lands on a fat icon target while a pointer clicks exactly where
+         it is, and most of the strip's surface is not an icon.
+
+         NOT on sidebarStripRoot: that is match_parent x match_parent, so making
+         it clickable would swallow every WebView interaction on the screen. The
+         same trap is called out for the dim path at MainActivity:1499.
+
+         focusable=false is deliberate and load-bearing on Fire TV / Echo Show:
+         a clickable view can otherwise be pulled into D-pad focus order, and a
+         focus trap on the panel would be worse than the bug being fixed. -->
+    <LinearLayout
+        android:id="@+id/sidebarStripPanel"
+        android:layout_width="69dp"
+        android:layout_height="match_parent"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_sidebar_strip"
+        android:clickable="true"
+        android:focusable="false"
+        android:elevation="8dp">
+
+        <!-- ── Scrollable icon column ───────────────────────────────────
+             The ENTIRE icon column (view switcher + pinned controls) lives
+             in one ScrollView so that on short screens (e.g. Echo Show 5,
+             960x480) where all the icons together overflow the panel height,
+             the user can scroll through every icon instead of having the top
+             ones clipped off the top edge.
+
+             fillViewport=true + the weighted Space spacer below preserve the
+             original look when everything FITS: the spacer expands to push the
+             control buttons to the bottom of the panel (view buttons at top).
+             When content OVERFLOWS the viewport the spacer collapses to 0 and
+             the whole column scrolls as a single unit. -->
+        <ScrollView
+            android:id="@+id/sidebarStripScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:overScrollMode="ifContentScrolls">
+
+        <LinearLayout
+            android:id="@+id/sidebarStripScrollContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp">
+
+        <!-- R5 (John 2026-10-11): the kid sidebar's clock (h:mm, no date) and the weather under it, at the TOP; the
+             avatar moved down beside Menu. GONE unless the kid chrome is on (sidebar/KidSidebarClock.kt). The weather
+             is THE web chip's reading, pushed by DashieNative.setKidSidebarWeather (KidSidebarWeather.kt). -->
+        <TextClock
+            android:id="@+id/sidebarKidClock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:format12Hour="h:mm"
+            android:format24Hour="H:mm"
+            android:textSize="20sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:visibility="gone" />
+        <!-- John 10-13: the temperature larger (the clock's size and face) and the weather emoji on its own line,
+             larger too - ABOVE the temperature (John 10-13, second pass). KidSidebarClock paints both; both hide with no reading. -->
+        <TextView
+            android:id="@+id/sidebarKidWeatherIcon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textSize="32sp"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/sidebarKidWeather"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:visibility="gone" />
+
+        <!-- Top centering spacer: paired with the spacer below the view
+             switcher (both weight=1) so the view buttons sit CENTERED in the
+             space above the pinned controls when everything fits — matching
+             the original center_vertical look. On overflow (short screens)
+             both spacers collapse to 0 and the whole column scrolls. -->
+        <!-- Kid tablet only (John 10-20, avatar at the bottom): as tall as the avatar block is TALLER than the clock +
+             weather block, set in code (SidebarStripView.balanceKidTopBlock / kidBalances), so Menu alone stays centred
+             on the full bar whichever end is heavier. -->
+        <Space
+            android:id="@+id/sidebarStripKidTopBalance"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <Space
+            android:id="@+id/sidebarStripTopSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- ── View switcher section ────────────────────────────────────
+             View buttons (calendar/chores/rewards/location/HA). Each is GONE
+             until its view is enabled; when fewer than 2 are enabled the
+             whole group is effectively empty and the spacer + controls fill
+             the panel as before. -->
+        <LinearLayout
+            android:id="@+id/sidebarViewSwitcherSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Calendar view button (the MONTH half of the Month/Week pair on d-pad devices) -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewCalendar"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewCalendar"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_calendar"
+                    android:contentDescription="Calendar" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewCalendar"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Calendar WEEK view button — the WEEK half of the Month/Week pair, showing the day count.
+                 🔴 BELOW the Month button: John, 2026-09-13 ("let's put the "7" icon second (below the
+                 original calendar icon)"), superseding his 2026-09-11 "Week above Month".
+                 THIS ORDER IS LOAD-BEARING IN THREE PLACES AND THEY MUST AGREE: this layout,
+                 SidebarStripView.getVisibleButtons (d-pad up/down order), and the position
+                 withCalendarPair() splices the id into in JS. SidebarStripOrderTest pins the first two.
+
+                 Cloned from the Month block above: identical size, background, focus and
+                 indicator, differing only in the icon. Shown ONLY on d-pad devices, and that
+                 gate is NOT here — JS mints the `calendar-week` id only for a TV device type.
+                 This layout carries no condition, exactly like every other view button here:
+                 all start `gone` and are revealed by setEnabledViewButtons from JS's list. -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewCalendarWeek"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewCalendarWeek"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_calendar_frame"
+                    android:contentDescription="7-day view" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewCalendarWeek"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Chores view button -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewChores"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewChores"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_tasks"
+                    android:contentDescription="Tasks" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewChores"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Rewards view button -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewRewards"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewRewards"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_star"
+                    android:contentDescription="Rewards" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewRewards"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Location view button -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewLocation"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewLocation"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_location"
+                    android:contentDescription="Location" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewLocation"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Sports view button.
+                 SIXTH, before Home Assistant: HA is deliberately the LAST view button
+                 (SidebarStripView.getVisibleButtons), and Sports is a peer of Calendar /
+                 Chores / Rewards / Location (John, 2026-09-20). This position must stay
+                 identical to the order in getVisibleButtons() or d-pad focus travels in a
+                 different order than the eye reads - the documented failure mode 2. -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewSports"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewSports"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_sports"
+                    android:contentDescription="Sports" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewSports"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Weather view button (WE, 2026-10-20): the full-page Weather widget (js/widgets/weather/). After Sports,
+                 before Smart Home; this position must match getVisibleButtons() (SidebarStripOrderTest). Shown only when
+                 JS sends the `weather` view id, which today it does on a kid tablet only (weather-page-gate.js) - where
+                 the strip draws no view buttons at all (KidTabletGate.STRIP_VIEWS is empty). So it is not seen until
+                 the family-dashboard track turns the gate on; it exists now so lint:sidebar-view-ids stays green. -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewWeather"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewWeather"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_weather"
+                    android:contentDescription="Weather" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewWeather"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Smart Home view button (HC, 2026-10-14): the widget's own button on a tablet WITHOUT Home Assistant
+                 (JS mode own_button, Enable Smart Home on, beta). On an HA tablet the widget takes the house
+                 button instead, so the two never show together. Before Home Assistant, which stays LAST; this
+                 position must match getVisibleButtons() (SidebarStripOrderTest). -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewSmartHome"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewSmartHome"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_smart_home"
+                    android:contentDescription="Smart Home" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewSmartHome"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Home Assistant view button -->
+            <FrameLayout
+                android:id="@+id/sidebarBtnViewHomeAssistant"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_sidebar_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/sidebarIconViewHomeAssistant"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_sidebar_home_assistant"
+                    android:contentDescription="Home Assistant" />
+                <!-- Sign-in required warning. Visible only when HA is enabled
+                     but no access token is stored. Click on the parent
+                     FrameLayout dispatches to HaLoginPrompt instead of the
+                     usual view-switch (handled in NativeSidebarController). -->
+                <ImageView
+                    android:id="@+id/sidebarBadgeHaWarning"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:src="@drawable/ic_weather_warning"
+                    app:tint="#FFA800"
+                    android:contentDescription="Sign-in required"
+                    android:visibility="gone" />
+                <View
+                    android:id="@+id/sidebarActiveIndicatorViewHomeAssistant"
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end"
+                    android:background="@color/dashie_orange"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+        </LinearLayout>
+
+        <!-- Bottom centering spacer (pair of the top spacer above): the two
+             equal weight=1 spacers keep the view buttons centered between the
+             top of the panel and the pinned controls when everything fits, and
+             both collapse to 0 once the column overflows and scrolls. -->
+        <Space
+            android:id="@+id/sidebarStripFlexSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Divider between view switcher and kiosk controls -->
+        <View
+            android:id="@+id/sidebarViewSwitcherDivider"
+            android:layout_width="36dp"
+            android:layout_height="1dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:background="#55FFFFFF"
+            android:visibility="gone" />
+
+        <!-- Music button -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnMusic"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/sidebarIconMusic"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_music"
+                android:contentDescription="Music" />
+        </FrameLayout>
+
+        <!-- Camera button -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnCamera"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/sidebarIconCamera"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_videocam"
+                android:contentDescription="Cameras" />
+        </FrameLayout>
+
+        <!-- Volume button -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnVolume"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/sidebarIconVolume"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_volume_up"
+                android:contentDescription="Volume" />
+        </FrameLayout>
+
+        <!-- Brightness button -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/sidebarIconBrightness"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_brightness"
+                android:contentDescription="Brightness" />
+        </FrameLayout>
+
+        <!-- Hamburger/Menu button -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnHamburger"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true">
+            <ImageView
+                android:id="@+id/sidebarIconHamburger"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_hamburger"
+                android:contentDescription="Menu" />
+        </FrameLayout>
+
+        <!-- Kid tablet (kid-tablet plan §7b; IU mockup v4): on a kid-tablet DEVICE these two replace
+             the hamburger for whoever is acting. GONE everywhere else (SidebarStripView.setKidTabletChrome). -->
+        <!-- Icons: IU's designed ic_sidebar_my_stuff / ic_sidebar_person (A, 9c6be2dc). Repointed, never
+             overwritten: ic_grid / ic_view_family_cards stay the rotator's (RotatorViewStrip, WidgetIconRegistry).
+             The switcher shows the ACTING person's initial in their own color (setKidSidebarPerson, row 190).
+             Keep this layout and its twin in step. -->
+        <!-- Dashie Kids only (John 10-20, the kid home screen): Home above Menu, centred with it as one group. GONE elsewhere
+             (SidebarStripView.setKidTabletChrome + KidsSurfaceGate.kidHomeButton). Its tap calls the page's
+             window.dashieKidTablet.showHome (KidSidebarChrome). -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnKidHome"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/sidebarIconKidHome"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="4dp"
+                android:src="@drawable/ic_sidebar_home"
+                android:contentDescription="Home" />
+            <TextView
+                android:id="@+id/sidebarLabelKidHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="3dp"
+                android:text="Home"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/sidebarBtnKidMenu"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_sidebar_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/sidebarIconKidMenu"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginTop="4dp"
+                android:src="@drawable/ic_sidebar_my_stuff"
+                android:contentDescription="My stuff" />
+            <!-- "Menu" under the icon (John, 2026-10-07). Colored with the icons in SidebarStripView.applyTheme. -->
+            <TextView
+                android:id="@+id/sidebarLabelKidMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="3dp"
+                android:text="Menu"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+
+        <!-- Kid tablet only: balances the top spacer so the controls sit centered, clear of the nav bar
+             (SidebarStripView.setKidTabletChrome hides sidebarStripFlexSpacer and shows this). -->
+        <Space
+            android:id="@+id/sidebarStripKidBottomSpacer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <!-- Kid tablet only (John 10-15: centred on the WHOLE bar, not the space under the temp): as tall as the clock +
+             weather block is TALLER than the avatar block below it, set in code (SidebarStripView.balanceKidTopBlock /
+             kidBalances), so the two weighted spacers centre Menu on the FULL bar height (John 10-20). -->
+        <Space
+            android:id="@+id/sidebarStripKidBalance"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:visibility="gone" />
+
+        <!-- Kid tablet person switcher in a colored circle, at the BOTTOM of the strip since 2026-10-20 (John: "let's put the
+             winston/user avatar to the bottom left of the sidebar and vertically center the menu icon"); R5 (10-11) had it
+             above My stuff, co-centred with Menu; before R5 it was the TOP of the strip (John, 2026-09-28: "top left
+             (landscape) or bottom right (portrait)"; the portrait twin is the LAST item in bottom_bar.xml).
+             Fixed 56dp: the strip is 69dp wide, so it is NOT scaled by the kid multiplier. GONE unless
+             SidebarStripView.setKidTabletChrome(true). -->
+        <FrameLayout
+            android:id="@+id/sidebarBtnKidSwitcher"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_kid_switcher_circle"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <ImageView
+                android:id="@+id/sidebarIconKidSwitcher"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_sidebar_person"
+                android:contentDescription="Switch person" />
+            <!-- The acting kid's initial, in place of the person icon once JS has said who is acting
+                 (DashieNative.setKidSidebarPerson, contract row 190; John, 2026-10-07). GONE until then.
+                 Fredoka Bold, the kid pages' own face (res/font/fredoka_bold.ttf, converted from the web's
+                 fonts/fredoka/Fredoka-Bold.woff2; OFL in assets/licenses): John wanted it to match the web avatars. -->
+            <TextView
+                android:id="@+id/sidebarKidSwitcherInitial"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="24sp"
+                android:fontFamily="@font/fredoka_bold"
+                android:includeFontPadding="false"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- The acting kid's name under their avatar (John, 2026-10-07). Tapping it opens the switcher too. -->
+        <TextView
+            android:id="@+id/sidebarKidSwitcherName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:visibility="gone" />
+
+        </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</FrameLayout>

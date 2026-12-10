@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One promo code letter box. PromoCodeDialog.inflateLetterBoxes adds PromoCodeClient.CODE_LENGTH of
+  these to dialog_promo_code.xml's codeContainer and zeroes the last one's end margin.
+
+  44dp + 8dp per box: five boxes = 252dp, inside the dialog's 272dp content width (320dp minus 24dp
+  padding each side). The old 48dp + 10dp boxes were 280dp at five and did not fit.
+  PromoCodeFormatTest.fiveBoxesFitInsideTheDialog pins that.
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="44dp"
+    android:layout_height="54dp"
+    android:layout_marginEnd="8dp"
+    android:gravity="center"
+    android:textSize="24sp"
+    android:textStyle="bold"
+    android:textColor="@color/text_primary"
+    android:background="@drawable/promo_letter_box" />

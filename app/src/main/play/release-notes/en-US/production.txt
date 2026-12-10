@@ -1,0 +1,3 @@
+• Bug and stability fixes
+• New Timer UI
+• New brightness sensor wake calibration interface

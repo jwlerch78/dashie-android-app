@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kid lock sheet (KidLockSheetDialog), mock-up V3LockSheet. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="999dp"/>
+    <solid android:color="@color/kidparent_tile"/>
+    <stroke android:width="2dp" android:color="@color/kidlock_pill_border"/>
+</shape>

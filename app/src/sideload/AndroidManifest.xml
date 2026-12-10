@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sideload-flavor-only manifest additions.
+
+    The `sideload` flavor is a prod-server build with the APK self-update
+    backend, used to test a production build on Fire devices via sideload
+    before an Amazon Appstore submission. REQUEST_INSTALL_PACKAGES and the
+    install-result receiver are flavor-scoped here so the store builds
+    (prod / amazon) never carry them.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Bluetooth for HA, "Works after restart" (John, 2026-10-06): lets the scanner start with the location
+         FGS type from BOOT_COMPLETED / an update on Android 14+, where while-in-use location is refused in the
+         background and the scanner otherwise runs blind until Dashie is opened. Asked for only from the
+         Bluetooth for HA page. DELIBERATELY NOT in the store flavors (prod / amazon): Play and Amazon review
+         background location, and John will look at those store permission requests himself in a few weeks
+         (decided 2026-10-06). Store builds rely on Start on Boot meanwhile. Do not "fix" this by adding the
+         permission to the store manifests. -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <application>
+
+        <!-- Receives the PackageInstaller commit status for sideload APK installs -->
+        <receiver
+            android:name=".halite.update.ApkInstallResultReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.dashieapp.Dashie.halite.update.INSTALL_STATUS" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

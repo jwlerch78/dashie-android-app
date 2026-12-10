@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only row in its section. SettingsAppearance.KIDS_CARD: the Parents tiles' white card and 3dp ink border, one card per section.
+     A row that continues the card hides its top/bottom stroke by drawing it outside its bounds (negative inset). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/kidparent_tile"/>
+            <stroke android:width="3dp" android:color="@color/kidparent_ink"/>
+            <corners android:radius="22dp"/>
+        </shape>
+    </item>
+</layer-list>

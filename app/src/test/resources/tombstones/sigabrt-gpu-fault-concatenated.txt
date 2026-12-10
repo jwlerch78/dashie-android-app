@@ -1,0 +1,49 @@
+# sigabrt-gpu-fault-concatenated.txt
+# Verbatim from prod diagnostics_reports 244ca4b7-d005-4d55-a779-b9cb8d6fb726 (device 5cfb1360, 2026-09-06T00:02:59.741081+00:00).
+# Copied by script, never retyped — a retyped tombstone loses the separator bytes, which is
+# exactly the detail the parser turns on.
+#
+# SIGABRT + GVK_ERROR_DEVICE_LOST GPU fault (ATOZEE CP10_Pro). Message concatenated behind ONE
+# separator byte (r). NOTE the line AFTER it: "NanoHttpd Main" — a thread name that satisfies
+# looksLikeMessage(), so it is what the next-line fallback would report if the tail were absent.
+# ─── first 40 lines of the OS TRACE section, unmodified ───
+IATOZEE/CP10_Pro/CP10_Pro:15/AP3A.241005.015.A2/20250830:user/release-keys
+0""2026-09-05 18:01:08.746275041-0600(
+OB)u:r:untrusted_app:s0:c153,c256,c512,c768
+com.dashieapp.DashieR 
+SIGABRT
+SI_QUEUErGVK_ERROR_DEVICE_LOST (RenderThread): Exception type 0x10001: GPU fault.
+NanoHttpd Main
+__ppoll(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 46a29cd27c54c1507a2aaac975a81052"l
+poll(\2./apex/com.android.runtime/lib64/bionic/libc.soB 46a29cd27c54c1507a2aaac975a81052"
+"4Linux_poll(_JNIEnv*, _jobject*, _jobjectArray*, int)(
+2*/apex/com.android.art/lib64/libjavacore.soB 3f41a350a2ee6d43a5cca2384d537e34"
+art_jni_trampoline(|2,/system/framework/arm64/boot-core-libart.oatB(da869abda385492cf84f2b4acf2554ac3685ca2a"
+libcore.io.BlockGuardOs.poll(
+2,/system/framework/arm64/boot-core-libart.oatB(da869abda385492cf84f2b4acf2554ac3685ca2a"
+libcore.io.ForwardingOs.poll(@2,/system/framework/arm64/boot-core-libart.oatB(da869abda385492cf84f2b4acf2554ac3685ca2a"
+libcore.io.IoBridge.poll(
+2,/system/framework/arm64/boot-core-libart.oatB(da869abda385492cf84f2b4acf2554ac3685ca2a"
+"%java.net.PlainSocketImpl.socketAccept(
+2 /system/framework/arm64/boot.oatB(c6e130980290b0ef55560c19c41b46a3f534139d"
+"'java.net.AbstractPlainSocketImpl.accept(
+2 /system/framework/arm64/boot.oatB(c6e130980290b0ef55560c19c41b46a3f534139d"
+" java.net.ServerSocket.implAccept(
+2 /system/framework/arm64/boot.oatB(c6e130980290b0ef55560c19c41b46a3f534139d"~
+java.net.ServerSocket.accept(
+2 /system/framework/arm64/boot.oatB(c6e130980290b0ef55560c19c41b46a3f534139d"m
+nterp_helper(
+2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+androidx.fragment.app.g.run(b2[/data/app/~~tXlTAt4Oc3la5XrglOwbAA==/com.dashieapp.Dashie-sLTxTI8CpidQGZosVEDaKw==/base.apk"u
+java.lang.Thread.run(@2 /system/framework/arm64/boot.oatB(c6e130980290b0ef55560c19c41b46a3f534139d"v
+art_quick_invoke_stub(
+2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+"\art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)(
+2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+art::detail::ShortyTraits<(char)86>::Type art::ArtMethod::InvokeInstance<(char)86>(art::Thread*, art::ObjPtr<art::mirror::Object>, art::detail::ShortyTraits<>::Type...)(<2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+""art::Thread::CreateCallback(void*)(
+2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+",art::Thread::CreateCallbackWithUffdGc(void*)(
+2%/apex/com.android.art/lib64/libart.soB 3f7d5a016e08d528f129bdd336d81168"
+__pthread_start(void*)(

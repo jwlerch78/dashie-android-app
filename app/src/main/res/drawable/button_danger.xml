@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Destructive confirm button. Geometry is IDENTICAL to button_primary — same 3dp inset, same 4dp
+    corners, same 2dp focus ring at 7dp — because a d-pad is a first-class input here: a destructive
+    button that loses the focus ring becomes the one button on a TV or tablet a household cannot tell
+    is selected, which is the worst place to lose it. Only the fill differs.
+
+    Used by the youth team page's remove dialogs, where the payload's `destructive: true` decides it
+    (JS_KOTLIN_CONTRACTS row 274). perf_button_danger was not reused: it is translucent, named for the
+    performance overlay, and carries no focus state.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Pressed -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#C62828" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- Focused (D-pad): outline ring + fill -->
+    <item android:state_focused="true">
+        <layer-list>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/error_red" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent" />
+                    <stroke android:width="2dp" android:color="@color/error_red" />
+                    <corners android:radius="7dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+
+    <!-- Default -->
+    <item>
+        <layer-list>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/error_red" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

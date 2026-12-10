@@ -1,0 +1,22 @@
+{
+  "feed_id": "0b9d2f6e-5c1a-4e7b-9f30-c120c120c120",
+  "rule": {
+    "id": "0b9d2f6e-5c1a-4e7b-9f30-c120c120c120",
+    "name": "TP-Link Tapo C120",
+    "cameraEntityId": "",
+    "cameraName": "TP-Link Tapo C120",
+    "triggerEntityId": "",
+    "triggerState": "on",
+    "streamSourceType": "rtsp",
+    "streamSourceUrl": "rtsp://192.168.86.245:554/stream2",
+    "playSoundOnTrigger": false,
+    "triggerSound": "extra_wood_knock",
+    "autoDismissSeconds": 30,
+    "continueWhileActive": true,
+    "fps": 10,
+    "resolution": 480,
+    "quality": 8,
+    "frigateCameraOverride": "",
+    "store": "home"
+  }
+}

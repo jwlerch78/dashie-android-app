@@ -1,0 +1,48 @@
+# sigabrt-sp-race-concatenated.txt
+# Verbatim from prod diagnostics_reports d075dd2e-f95a-4d6d-8172-165fcf322c73 (device 63b28134, 2026-09-07T11:44:26.912161+00:00).
+# Copied by script, never retyped — a retyped tombstone loses the separator bytes, which is
+# exactly the detail the parser turns on.
+#
+# SIGABRT + sp<> refcount race. The message is CONCATENATED onto the code token behind TWO
+# separator bytes (r then "). 8 of the 17 recoverable messages in the week have this shape.
+# ─── first 40 lines of the OS TRACE section, unmodified ───
+RLenovo/TB330FU/TB330FU:15/AP3A.240905.015.A2/S2003041_260705_ROW:user/release-keys
+0""2026-09-07 23:44:16.946964032+1200(
+OB)u:r:untrusted_app:s0:c193,c256,c512,c768
+com.dashieapp.DashieR 
+SIGABRT
+SI_QUEUEr"sp<> assignment detected data race
+FinalizerDaemon
+syscall(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc188"
+"6art::ConditionVariable::WaitHoldingLocks(art::Thread*)(
+2%/apex/com.android.art/lib64/libart.soB a1fcb66a9fb3fa9071e8a42dcf9cd5ea"
+"eart::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)(
+2%/apex/com.android.art/lib64/libart.soB a1fcb66a9fb3fa9071e8a42dcf9cd5ea"i
+art_jni_trampoline(X2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"{
+"#java.lang.ref.ReferenceQueue.remove(
+2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"z
+"#java.lang.ref.ReferenceQueue.remove((2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"
+"-java.lang.Daemons$FinalizerDaemon.runInternal(
+2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"t
+java.lang.Daemons$Daemon.run(
+2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"k
+java.lang.Thread.run(H2?/data/misc/apexdata/com.android.art/dalvik-cache/arm64/boot.oat"v
+art_quick_invoke_stub(
+2%/apex/com.android.art/lib64/libart.soB a1fcb66a9fb3fa9071e8a42dcf9cd5ea"
+"\art::ArtMethod::Invoke(art::Thread*, unsigned int*, unsigned int, art::JValue*, char const*)(
+2%/apex/com.android.art/lib64/libart.soB a1fcb66a9fb3fa9071e8a42dcf9cd5ea"
+""art::Thread::CreateCallback(void*)(
+2%/apex/com.android.art/lib64/libart.soB a1fcb66a9fb3fa9071e8a42dcf9cd5ea"
+__pthread_start(void*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc188"v
+__start_thread(@2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc1880
+mali-utility-wo
+syscall(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc188"
+"A__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc188"p
+sem_wait(p2./apex/com.android.runtime/lib64/bionic/libc.soB 1730e7a1bbf5e6778fb0bdfaed4cc188"H
+2!/vendor/lib64/egl/libGLES_mali.soB
+f1cff72df7d8188f"
+__pthread_start(void*)(

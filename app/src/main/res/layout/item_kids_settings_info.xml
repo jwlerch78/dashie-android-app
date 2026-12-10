@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SettingsAppearance.KIDS_CARD's info/footer line, on the navy page. The SAME id (tvInfo). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/tvInfo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp"
+    android:textColor="@color/kidparent_on_navy_muted"
+    android:textSize="14sp"
+    tools:text="Calendars, tasks and family are managed in the Dashie app on your phone." />

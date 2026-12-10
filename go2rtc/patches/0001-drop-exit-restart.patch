@@ -1,0 +1,15 @@
+diff --git a/internal/api/api.go b/internal/api/api.go
+index dfb6511..d11a317 100644
+--- a/internal/api/api.go
++++ b/internal/api/api.go
+@@ -55,8 +55,8 @@ func Init() {
+ 
+ 	HandleFunc("api", apiHandler)
+ 	HandleFunc("api/config", configHandler)
+-	HandleFunc("api/exit", exitHandler)
+-	HandleFunc("api/restart", restartHandler)
++	// Dashie fork: api/exit removed (os.Exit from loopback would kill the relay process)
++	// Dashie fork: api/restart removed (syscall.Exec would replace the host process)
+ 	HandleFunc("api/log", logHandler)
+ 
+ 	Handler = http.DefaultServeMux // 4th

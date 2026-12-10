@@ -1,0 +1,49 @@
+# sigsegv-cause-not-abort-message.txt
+# Verbatim from prod diagnostics_reports 094a5964-9ec3-4935-b686-aebd6051e50d (device 8eeaf4dd, 2026-09-06T06:41:42.855771+00:00).
+# Copied by script, never retyped — a retyped tombstone loses the separator bytes, which is
+# exactly the detail the parser turns on.
+#
+# SIGSEGV. Code line ends with a THIRD separator shape ("SEGV_MAPERR@"), and the next line is the
+# tombstone CAUSE ("null pointer dereference"), not an abort message. Content is useful; the
+# headline currently labels it "Abort message:", which a SIGSEGV does not have.
+# ─── first 40 lines of the OS TRACE section, unmodified ───
+VBlackview/Tab_90_WiFi_EEA/Tab_90_WiFi:15/AP3A.240905.015.A2/20250311:user/release-keys
+0""2026-09-06 08:41:34.667770553+0200(
+PB'u:r:untrusted_app:s0:c1,c257,c512,c768
+com.dashieapp.Dashie.sideloadR
+SIGSEGV
+SEGV_MAPERR@
+null pointer dereference
+mali-utility-wo
+syscall(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"
+"A__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"p
+sem_wait(p2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"H
+2!/vendor/lib64/egl/libGLES_mali.soB
+1b18c7cd07cd0ce4"
+__pthread_start(void*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"v
+__start_thread(@2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b0
+ThreadPoolForeg
+syscall(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"
+"A__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"y
+pthread_cond_wait(H2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+2w/data/app/~~vqV6m-OggZ699MYwdChHJw==/com.google.android.webview-t5YOK_6k5UvGDCHSPxRNJQ==/base.apk!libwebviewchromium.so8
+B(30a015a2a0458e9d217e46ee50e90cd7d914dade"
+__pthread_start(void*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB 7ddf56901171beb32ff24219549fab3b"v

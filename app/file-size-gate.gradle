@@ -1,0 +1,368 @@
+// file-size-gate.gradle — fails the build when a Kotlin source file exceeds its line budget.
+//
+// Why: the repo's file-size rules kept regressing (e.g. VideoFeedOverlayManager grew
+// 1,138 → 2,912 lines in 3 months) because nothing enforced them. This gate makes growth
+// a deliberate act instead of an accident.
+//
+// Rules:
+//   - New files: hard budget of DEFAULT_BUDGET lines.
+//   - Existing oversized files are grandfathered in file-size-baseline.txt at their size
+//     when the baseline was generated, plus BASELINE_SLACK lines of headroom.
+//   - To raise a budget deliberately (rare!): shrink the file instead, or if truly
+//     justified run `./gradlew updateFileSizeBaseline` and commit the diff — the diff
+//     makes the growth visible in review.
+//
+// See .reference/build-plans/20260612_ANDROID_CODEBASE_REVIEW.md (dashieapp_staging repo)
+// for the decomposition plan that should shrink the baseline over time.
+
+def DEFAULT_BUDGET = 800
+def BASELINE_SLACK = 100
+
+// ── The NEAR-LIMIT BAND — a warning that arrives while decomposition is still the cheap move ──
+//
+// 🔴 WHAT THIS IS ACTUALLY FOR, and it is not "you are near a limit". MEASURED 2026-10-04: three
+// files sit at EXACTLY 800/800 — MotionWakeManager, SendspinPlayerService, JsBridgeHaDelegate —
+// having arrived there from three different threads on three different dates and then stopped.
+// `SendspinPlayerService` was shaved 819 → exactly 800 by `b8d3208ce` (2026-08-02), whose own
+// message says: *"The file now sits at EXACTLY 800/800 on BOTH branches. The next change of any
+// size fails the gate, so it wants a real decomposition pass — not another baseline bump."*
+//
+// ⚠️ THAT WAS CORRECT, AND IT CHANGED NOTHING. Two months later the file is still 800. The
+// diagnosis was right, written down, and inert — because a commit message has no reader at the
+// moment someone is about to add a line. At the wall the cheap move is to shave a few lines and
+// the right move is to decompose, and the wall itself applies no pressure toward the second.
+// Exactly at the ceiling is the signature of shave-to-fit, the same pathology as a hand-edited
+// baseline set to `current - 100`: the minimum that passes, leaving the cost to whoever is next.
+//
+// So this band exists to put that notice in the build output of the person holding the file, while
+// they still have room to split it. 📌 It must NEVER mention `updateFileSizeBaseline` — pointing
+// at the treadmill `9d2aeeb42` removed would reintroduce it one day earlier. Decomposition or
+// nothing. (Structure reviewed by O, 2026-10-04; the measurement is in the staging repo at
+// .reference/build-plans/20261004_FILE_SIZE_NEAR_LIMIT_WARNING.md)
+def NEAR_LIMIT_BAND = 25
+
+// Third-party trees. A notice telling someone to decompose sherpa-onnx is unactionable by
+// construction — we do not author it, and the only remedy when it crosses is to baseline it. So it
+// is excluded from the BAND only. ⚠️ It is still subject to the violation throw below, which is a
+// pre-existing hole this band does not widen and does not fix: `com/k2fsa/.../OnlineRecognizer.kt`
+// sits at 796/800 and will one day fail with no good answer.
+def VENDORED_PREFIXES = ['com/k2fsa/']
+def baselineFile = file('file-size-baseline.txt')
+def srcDir = file('src/main/java')
+
+// ── Row 202 / BACKLOG 60 — the baseline is BRANCH-LOCAL, and nothing used to say so ─────────
+//
+// `updateFileSizeBaseline` regenerates every ceiling from the sizes on the branch it is run on,
+// into a file BOTH branches carry and cherry-pick between. Measured 2026-09-06: `MainActivity.kt`
+// is 2666 lines on `feature/amazon-iap-1.1.0` and 2695 on `feature-voice`, and the two branches'
+// baseline files ALREADY differ by four rows.
+//
+// So a regen on one line writes ceilings that travel to the other, where the same files are ~30
+// lines larger — silently granting slack nobody measured (the SILENT direction), or setting a
+// ceiling below actual size, which fails the build on a file nobody touched (the LOUD one).
+//
+// 🔴 The two error directions are asymmetric, and that is what decides the design: too LOW already
+// fails loudly and has a remedy (a deliberate raise of exactly the lines added). Too HIGH is
+// silent — it is how `MainActivity` and `VoicePipelineCoordinator` reached ZERO headroom without
+// anyone noticing. So the read side WARNS and the write side REFUSES.
+def BRANCH_STAMP_PREFIX = '# generated-on-branch: '
+
+def currentBranch = {
+    try {
+        def proc = ['git', 'rev-parse', '--abbrev-ref', 'HEAD'].execute(null, rootDir)
+        proc.waitForOrKill(5000)
+        def name = proc.in.text.trim()
+        // A detached HEAD (every release worktree) has no branch name to compare, and guessing
+        // one would produce confident nonsense. Return null and let both sides stay quiet.
+        (name && name != 'HEAD') ? name : null
+    } catch (Exception ignored) {
+        null   // no git, no worktree, no answer — never fail a build over this
+    }
+}
+
+// Which files THIS change touches — the discriminator that keeps the band actionable instead of
+// wallpaper. 12 files warning on every build in ~20 worktrees trains everyone to scroll past it, so
+// the loud per-file notice is reserved for files you are actually holding; everyone else gets one
+// summary line.
+//
+// Follows `currentBranch`'s rule exactly: never fail a build over git. Every failure path returns
+// the empty set, which degrades to the summary line alone — the band is still visible, just not
+// addressed to anyone.
+def changedFiles = {
+    def out = new HashSet<String>()
+    def collect = { List<String> cmd ->
+        try {
+            def proc = cmd.execute(null, rootDir)
+            proc.waitForOrKill(5000)
+            if (proc.exitValue() != 0) return
+            proc.in.text.readLines().each { String l -> if (l?.trim()) out << l.trim() }
+        } catch (Exception ignored) { /* no git, no upstream, no answer */ }
+    }
+    collect(['git', 'diff', '--name-only', 'HEAD'])          // staged + unstaged
+    collect(['git', 'diff', '--name-only', '@{u}...HEAD'])    // committed but not pushed
+    collect(['git', 'ls-files', '--others', '--exclude-standard'])  // a NEW file, born large
+    out
+}
+
+def baselineBranch = {
+    if (!baselineFile.exists()) return null
+    def stamped = null
+    baselineFile.eachLine { line ->
+        if (stamped == null && line.startsWith(BRANCH_STAMP_PREFIX)) {
+            stamped = line.substring(BRANCH_STAMP_PREFIX.length()).trim() ?: null
+        }
+    }
+    stamped   // null for EVERY baseline that exists today — the compatibility case
+}
+
+def loadBaseline = {
+    def map = [:]
+    if (baselineFile.exists()) {
+        baselineFile.eachLine { line ->
+            def trimmed = line.trim()
+            if (trimmed && !trimmed.startsWith('#')) {
+                def parts = trimmed.split(/\s+/, 2)
+                if (parts.length == 2) map[parts[1]] = parts[0] as int
+            }
+        }
+    }
+    map
+}
+
+def countLines = { File f ->
+    def n = 0
+    f.eachLine { n++ }
+    n
+}
+
+tasks.register('checkFileSizes') {
+    group = 'verification'
+    description = "Fails if any Kotlin file exceeds its line budget (default ${DEFAULT_BUDGET}; grandfathered files listed in file-size-baseline.txt)"
+    doLast {
+        def baseline = loadBaseline()
+
+        // 🔴 WARN, never FAIL. `checkFileSizes` is wired to `preBuild`, so it runs on EVERY build
+        // in every worktree — and this repo has 20 worktrees, 16 live, including release pins
+        // whose baselines legitimately differ. Failing here would break builds on files nobody
+        // touched, on branches nobody is working: row 202's own harm, merely relocated. The
+        // failure stays where it belongs — a file genuinely over its ceiling.
+        def stamped = baselineBranch()
+        def here = currentBranch()
+        if (stamped != null && here != null && stamped != here) {
+            logger.warn(
+                "\n⚠️  DROP: file-size-baseline.txt was generated on branch '${stamped}' and you " +
+                "are on '${here}'.\n" +
+                "    These ceilings were MEASURED SOMEWHERE ELSE. The same files commonly differ " +
+                "by tens of lines\n" +
+                "    between branches, so a ceiling here may be larger than anything anyone " +
+                "measured (silent slack)\n" +
+                "    or smaller than the file (a failure below that names a file you did not " +
+                "touch).\n" +
+                "    Do NOT 'fix' this by running updateFileSizeBaseline — that launders the " +
+                "other branch's growth\n" +
+                "    into this one. See BACKLOG 60 / contracts row 202.\n")
+        }
+
+        def violations = []
+        def nearLimit = []
+        fileTree(srcDir) { include '**/*.kt' }.each { f ->
+            def lines = countLines(f)
+            // WINDOWS (2026-09-02): Path.toString() emits the platform separator, but the baseline
+            // is keyed with forward slashes - so containsKey(rel) never matched and all 56
+            // grandfathered files were reported as violations at DEFAULT_BUDGET. Same
+            // mixed-separator class fixed today in three staging-repo gates. File.separatorChar
+            // avoids backslash literals entirely; no-op on POSIX.
+            def rel = srcDir.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, (char) 47)
+            def limit = baseline.containsKey(rel) ? baseline[rel] + BASELINE_SLACK : DEFAULT_BUDGET
+            if (lines > limit) {
+                violations << "  ${rel}: ${lines} lines (budget ${limit})"
+            } else if (limit - lines < NEAR_LIMIT_BAND &&
+                       !VENDORED_PREFIXES.any { rel.startsWith(it) }) {
+                // `else if`, so a file already OVER its limit is a violation and not also a band
+                // member — one file, one verdict, and the violation is the stronger statement.
+                nearLimit << [rel: rel, lines: lines, limit: limit, headroom: limit - lines]
+            }
+        }
+
+        // ── THE BAND NOTICE. Emitted BEFORE the violation throw below, deliberately: if a build is
+        // failing on one file, the near-limit list for the others is still the useful part of the
+        // output, and a throw would discard it.
+        //
+        // 🔴 WARN, never FAIL — the same reasoning as the branch-mismatch warning above, which is
+        // already written out there: `checkFileSizes` is wired to `preBuild`, so this runs on every
+        // build in every one of ~20 worktrees including detached release pins. Failing on a
+        // near-limit would break builds on files nobody touched.
+        if (!nearLimit.isEmpty()) {
+            nearLimit.sort { it.headroom }
+            def touched = changedFiles()
+            def srcPrefix = rootDir.toPath().relativize(srcDir.toPath()).toString()
+                .replace(File.separatorChar, (char) 47) + '/'
+            def mine = nearLimit.findAll { touched.contains(srcPrefix + it.rel) }
+            def detail = project.hasProperty('fileSizeBandDetail') &&
+                project.property('fileSizeBandDetail').toString().toBoolean()
+
+            // (1) Always one line. The backlog stays visible and costs a single row of output.
+            def worst = nearLimit[0]
+            logger.warn(
+                "\n\u26a0\ufe0f  ${nearLimit.size()} Kotlin file(s) within ${NEAR_LIMIT_BAND} " +
+                "lines of budget (worst: ${worst.rel.tokenize('/').last()} " +
+                "${worst.lines}/${worst.limit}, ${worst.headroom} left)." +
+                (mine.isEmpty() ? "  Detail: -PfileSizeBandDetail=true" : ""))
+
+            // (2) Loud, per-file, ONLY for files this change touches.
+            mine.each { e ->
+                logger.warn(
+                    "\n\ud83d\udd34 NEAR LIMIT: ${e.rel}\n" +
+                    "    ${e.lines} lines, budget ${e.limit} \u2014 ${e.headroom} line(s) left, and you are " +
+                    "editing it.\n" +
+                    "    Split it by responsibility NOW, while that is still cheaper than shaving it to " +
+                    "fit.\n" +
+                    "    At the ceiling the only move left is to delete lines until it passes, which is how\n" +
+                    "    three files in this repo came to sit at EXACTLY 800/800 and stop. Per-file\n" +
+                    "    decomposition targets: .reference/build-plans/20260612_ANDROID_CODEBASE_REVIEW.md\n" +
+                    "    (dashieapp_staging repo).")
+            }
+
+            if (detail) {
+                logger.warn("\nAll ${nearLimit.size()} file(s) in the ${NEAR_LIMIT_BAND}-line band:")
+                nearLimit.each { e ->
+                    logger.warn("    ${e.headroom} left  ${e.lines}/${e.limit}  ${e.rel}")
+                }
+            }
+        }
+        if (!violations.isEmpty()) {
+            throw new GradleException(
+                "File size budget exceeded (${violations.size()} file(s)):\n" +
+                violations.join('\n') + '\n\n' +
+                "Fix: split the file by responsibility (the Android codebase review build-plan\n" +
+                "has per-file decomposition suggestions).\n\n" +
+                "If the growth is truly deliberate:\n\n" +
+                "    ./gradlew updateFileSizeBaseline\n" +
+                "    git commit -o app/file-size-baseline.txt\n\n" +
+                "🔴 RUN THE TASK. DO NOT HAND-EDIT THE NUMBER. Both clear this build, and they are\n" +
+                "indistinguishable at the moment you make them — which is why the wrong one won for\n" +
+                "months. The task writes `baseline = current size`, restoring the full 100-line\n" +
+                "slack. A hand-edit naturally sets the LOWEST number that passes (current - 100),\n" +
+                "which leaves ZERO headroom, so the very next line added to the file fails this\n" +
+                "build again. MEASURED 2026-10-03: 7 files sat at exactly zero headroom and 14\n" +
+                "within 7 lines, every historical bump set to current-100 — a treadmill, where the\n" +
+                "cost lands on whoever touches the file next rather than on whoever grew it.\n\n" +
+                "⚠️ The task REFUSES if your tree would raise more than one ceiling, which means it\n" +
+                "is holding another thread's growth too — see the refusal's own text. So running it\n" +
+                "is safe for your one file and cannot quietly grandfather anyone else's.\n" +
+                "(traps 116. John + O, 2026-10-03.)"
+            )
+        }
+    }
+}
+
+tasks.register('updateFileSizeBaseline') {
+    group = 'verification'
+    description = 'Regenerates file-size-baseline.txt from current file sizes (only files over the default budget)'
+    doLast {
+        // 🔴 ROW 202 — the HARD STOP, and this is the one place a hard stop costs nobody.
+        //
+        // The "cannot be silently wrong" property lives on the WRITE side: a regen is rare,
+        // deliberate, and always has a human at the keyboard, so refusing here interrupts one
+        // person for one command. Refusing on the READ side would interrupt every build in every
+        // worktree, which is why that side only warns.
+        //
+        // Override with -PforceBaselineBranch=true when the cross-branch regen is genuinely what
+        // you mean — and say why in the commit, because the diff will not show it.
+        def stamped = baselineBranch()
+        def here = currentBranch()
+        def forced = project.hasProperty('forceBaselineBranch') &&
+            project.property('forceBaselineBranch').toString().toBoolean()
+        if (stamped != null && here != null && stamped != here && !forced) {
+            throw new GradleException(
+                "REFUSED: file-size-baseline.txt was generated on branch '${stamped}', you are on " +
+                "'${here}'.\n\n" +
+                "Regenerating here would overwrite that branch's measured ceilings with THIS " +
+                "branch's file sizes,\n" +
+                "and the file travels between branches — the same files commonly differ by tens of " +
+                "lines, so the\n" +
+                "other line would silently inherit slack nobody measured (see BACKLOG 60 / " +
+                "contracts row 202).\n\n" +
+                "If that is genuinely what you want:\n" +
+                "  ./gradlew updateFileSizeBaseline -PforceBaselineBranch=true\n"
+            )
+        }
+
+        // 🔴 ROW 202's SIBLING — the SAME-BRANCH sweep, which the branch stop above does not cover.
+        //
+        // The branch refusal stops ceilings measured on ANOTHER branch. This stops ceilings measured
+        // on THIS one that are not yours: a regen rewrites every entry from current sizes, so one
+        // thread clearing its own 2-line overflow banks every other thread's growth of the day.
+        // Measured 2026-09-29 (X): raising one file swept ~40 unrelated ceilings —
+        // VideoFeedOverlayManager 3156→3209, DashieJSBridge 2771→2871, SyncAudioPlayer 2978→3025,
+        // VoicePipelineCoordinator 2320→2420 — and dropped entries besides. Reverted; one
+        // hand-written line passed the gate and touched nothing else.
+        //
+        // ⚠️ THE RULE FOLLOWS THIS FILE'S OWN ASYMMETRY (see row 202 above): too HIGH is silent,
+        // too LOW fails loudly and has a remedy. So RAISES are what get refused. Shrinkage and
+        // pruning are the direction the header asks for ("shrink this list over time") and can
+        // grandfather nothing, so they are always allowed — a decomposition pass that lowers
+        // thirty ceilings needs no flag.
+        def priorBaseline = loadBaseline()
+        def sweepForced = project.hasProperty('forceBaselineSweep') &&
+            project.property('forceBaselineSweep').toString().toBoolean()
+        def raises = []
+        fileTree(srcDir) { include '**/*.kt' }.each { f ->
+            def lines = countLines(f)
+            if (lines > DEFAULT_BUDGET) {
+                def rel = srcDir.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, (char) 47)
+                def was = priorBaseline.containsKey(rel) ? priorBaseline[rel] : null
+                if (was == null) raises << "  + ${rel}: new entry at ${lines}"
+                else if (lines > was) raises << "  ↑ ${rel}: ${was} → ${lines}"
+            }
+        }
+        if (raises.size() > 1 && !sweepForced) {
+            throw new GradleException(
+                "REFUSED: this regen would RAISE ${raises.size()} ceilings, not one.\n\n" +
+                raises.sort().join('\n') + "\n\n" +
+                "Only one of those is plausibly yours. A regen rewrites every entry from current\n" +
+                "sizes, so clearing your own overflow this way banks everyone else's growth under\n" +
+                "your commit message — and a ceiling raised without review is silent forever,\n" +
+                "because nothing ever fails to tell anyone it happened.\n\n" +
+                "TO RAISE ONE FILE DELIBERATELY: edit its single line in app/file-size-baseline.txt\n" +
+                "by hand and commit that line. No task, no sweep, and the diff is the review.\n\n" +
+                "If a wholesale re-snapshot is genuinely what you mean (a decomposition pass that\n" +
+                "moved many files), say why in the commit message and run:\n" +
+                "  ./gradlew updateFileSizeBaseline -PforceBaselineSweep=true\n\n" +
+                "(Lowering ceilings needs no flag — shrinkage is the direction this list wants.)\n"
+            )
+        }
+
+        def entries = []
+        fileTree(srcDir) { include '**/*.kt' }.each { f ->
+            def lines = countLines(f)
+            if (lines > DEFAULT_BUDGET) {
+                // WINDOWS (2026-09-02): the WRITE path needs the same normalisation as the read
+                // path above, and needs it more. Without it a regen ON WINDOWS - which this
+                // gate's own failure message instructs - commits backslash-keyed rows, which
+                // then match on NO platform (Windows normalises to '/', POSIX replace is a
+                // no-op) and re-break every build everywhere, from committed state.
+                def rel = srcDir.toPath().relativize(f.toPath()).toString().replace(File.separatorChar, (char) 47)
+                entries << [lines, rel]
+            }
+        }
+        entries.sort { a, b -> b[0] <=> a[0] }
+        // The stamp is what makes the branch-locality of these numbers legible instead of implicit.
+        // Written only when a branch name is available: a detached HEAD gets no stamp rather than
+        // a fabricated one, which keeps both sides quiet instead of confidently wrong.
+        def stampLine = here != null ? "${BRANCH_STAMP_PREFIX}${here}\n" : ''
+        baselineFile.text =
+            "# Grandfathered oversized Kotlin files: '<allowed-lines> <path relative to src/main/java>'.\n" +
+            "# Enforced by file-size-gate.gradle (limit = allowed-lines + ${BASELINE_SLACK} slack; new files: ${DEFAULT_BUDGET}).\n" +
+            "# Shrink this list over time — never grow it without review.\n" +
+            "# ⚠️ These ceilings are BRANCH-LOCAL — regenerated from the sizes on the branch named\n" +
+            "# below. This file travels between branches; the same file commonly differs by tens of\n" +
+            "# lines across them. Do not regenerate on a different branch to 'fix' a mismatch.\n" +
+            stampLine +
+            entries.collect { "${it[0]} ${it[1]}" }.join('\n') + '\n'
+        println "Wrote ${entries.size()} baseline entries to ${baselineFile.name}" +
+            (here != null ? " (stamped branch '${here}')" : " (detached HEAD — no branch stamp)")
+    }
+}
+
+tasks.named('preBuild').configure { dependsOn 'checkFileSizes' }

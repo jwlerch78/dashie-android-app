@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Board D-027 — Brightness Sensor wake calibration.
+
+  Deliberately NOT dialog_motion_wake_picker.xml: that one carries a camera preview this has no
+  use for, and the light sensor needs neither camera nor permission. Sharing it would mean a
+  hidden preview and a second set of visibility rules in both dialogs.
+
+  🔴 It does, however, match that dialog's CHROME exactly (John, 2026-09-22: "the modal should be
+  formatted like the calibrate motion detection modal — dimming the screen in the back when it's
+  active and with a cancel and save option in the bottom right"). Same dialog_background, same
+  text colors, same bottom-right Cancel/Save pair with button_border / button_primary. The dim
+  itself is a WINDOW flag and lives in LightWakeCalibrationDialog, not here.
+
+  ⚠️ The primary button says SAVE, not "Done". It used to say Done in borderless style, which
+  reads as "close this" rather than "commit this" — and the value genuinely was not being written
+  when the dialog was closed any other way.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/lightCalibTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Brightness Sensitivity"
+        android:textSize="18sp"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/lightCalibHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Wave your hand in front of the sensor. The line shows how much the light changed; the screen wakes when it crosses the threshold."
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp" />
+
+    <!-- Live graph of abs(lux − resting level) — the exact quantity the wake rule compares. -->
+    <com.dashieapp.Dashie.halite.sidebar.MotionGraphView
+        android:id="@+id/lightGraph"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_marginTop="12dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- +/- exist for the remote: a Fire TV cannot drag, and a slider alone would make this
+             dialog unusable there. Same value, three ways in. -->
+        <Button
+            android:id="@+id/lightThresholdMinus"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:focusable="true"
+            android:text="–"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp" />
+
+        <SeekBar
+            android:id="@+id/lightThresholdBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:focusable="true"
+            android:max="499" />
+
+        <Button
+            android:id="@+id/lightThresholdPlus"
+            android:layout_width="56dp"
+            android:layout_height="48dp"
+            android:focusable="true"
+            android:text="+"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/lightThresholdValue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="3 lux"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Button row (fixed at bottom, right-aligned) — matches dialog_motion_wake_picker.xml -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/lightCalibCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:minWidth="80dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/button_border"
+            android:focusable="true"
+            android:text="Cancel"
+            android:textAllCaps="false"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/lightCalibDone"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:minWidth="80dp"
+            android:background="@drawable/button_primary"
+            android:focusable="true"
+            android:text="Save"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

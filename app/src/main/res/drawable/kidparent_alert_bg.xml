@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kid tablet Parents page: the kid pages' card - a 3dp ink border and a solid offset shadow (mock-up). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="3dp" android:top="4dp">
+        <shape android:shape="rectangle"><corners android:radius="18dp"/><solid android:color="@color/kidparent_ink"/></shape>
+    </item>
+    <item android:right="3dp" android:bottom="4dp">
+        <shape android:shape="rectangle"><corners android:radius="18dp"/><solid android:color="@color/kidparent_alert_bg"/><stroke android:width="3dp" android:color="@color/kidparent_ink"/></shape>
+    </item>
+</layer-list>

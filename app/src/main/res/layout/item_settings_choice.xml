@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SettingsItem.Choice, DEFAULT look (ChoiceRowViewHolder). Segments choice0..2; the selected look is the selector. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/settings_item_min_height"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/settings_item_padding_horizontal"
+    android:paddingEnd="@dimen/settings_item_padding_horizontal"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/settings_text_label"
+            android:textSize="@dimen/settings_label_text_size"
+            tools:text="Dad's work" />
+
+        <TextView
+            android:id="@+id/tvSublabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/settings_text_value"
+            android:textSize="@dimen/settings_sublabel_text_size"
+            android:visibility="gone"
+            tools:visibility="visible"
+            tools:text="Winston's own calendar" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:orientation="horizontal"
+        android:background="@drawable/settings_choice_group_bg"
+        android:padding="2dp">
+        <TextView
+            android:id="@+id/choice0"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/settings_choice_segment_bg"
+            android:textColor="@color/settings_choice_segment_text"
+            android:textSize="14sp"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+        <TextView
+            android:id="@+id/choice1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/settings_choice_segment_bg"
+            android:textColor="@color/settings_choice_segment_text"
+            android:textSize="14sp"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+        <TextView
+            android:id="@+id/choice2"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/settings_choice_segment_bg"
+            android:textColor="@color/settings_choice_segment_text"
+            android:textSize="14sp"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+    </LinearLayout>
+
+</LinearLayout>

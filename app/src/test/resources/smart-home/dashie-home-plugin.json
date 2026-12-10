@@ -1,0 +1,415 @@
+{
+ "_about": "The DashieHome Capacitor plugin's surface, FROZEN as the seam between the native half (U) and the phone pages (O 2026-10-09). One copy, read in place: ios/DashieHomeCore PluginContractTests encodes every reply case from the real Swift types and must match byte-for-byte (sorted keys; absent optionals are omitted, never null); the pages build and mock against this file. Change a shape = change this file and the Swift type in the same commit. A finding's example reply is tplink-findings.json cases[0] (the test checks they stay equal).",
+ "plugin": "DashieHome",
+ "scope": "Every method that touches TP-Link keys takes `scope` = the signed-in Dashie account's auth_user_id, plus ':<family_member_id>' for a family-member profile login. Keys are never read under another scope (U-STRUCTURE §3 layer a).",
+ "reasons": {
+  "not_signed_in": "No TP-Link sign-in on this phone for this Dashie account: show the sign-in sheet entry point.",
+  "wrong_sign_in": "The device refused this phone's TP-Link sign-in (another TP-Link account, or the password changed).",
+  "unreachable": "No answer from the device: off home Wi-Fi, unplugged, or a different network.",
+  "device_error": "The device answered but reported an error or an unreadable state.",
+  "cancelled": "The person closed the sign-in sheet.",
+  "no_device": "A TP-Link sign-in was typed but the household has no TP-Link device to check it against, so nothing was saved.",
+  "permission_denied": "iOS Local Network permission is off for Dashie: show how to turn it on, never 'No devices'.",
+  "off_home_wifi": "The phone is not on a Wi-Fi network, so there is nothing to search.",
+  "none": "Home Assistant: nothing found from a tablet's address or Bonjour; offer a typed address and Search my network.",
+  "sweep_refused": "Home Assistant: the sweep was refused because a tablet's address is already known (O condition 2).",
+  "not_home_assistant": "Home Assistant: the typed address answered nothing, or not as Home Assistant.",
+  "ha_refused": "Home Assistant refused the sign-in code; nothing was saved. Sign in again.",
+  "ha_signed_out": "No Home Assistant sign-in on this phone for this account, or HA refused it (deleted here): show Sign in to Home Assistant.",
+  "not_controllable": "That Home Assistant entity is not a light, switch or fan; nothing was sent.",
+  "not_this_ha": "TABLET ONLY (Android TabletHa via android-home-bridge.js; the iPhone never emits it): this device's Home Assistant registry id is not in the TABLET's own Home Assistant, so the tablet sent nothing.",
+  "not_connection_mode": "TABLET ONLY (Android TabletHa via android-home-bridge.js; the iPhone never emits it): this tablet does not have \"Use Home Assistant as a Smart Home connection\" turned on (Settings → Advanced), so it sent nothing.",
+  "no_ha": "TABLET ONLY (Android TabletHa via android-home-bridge.js; the iPhone never emits it): Home Assistant is not set up on this tablet, so it sent nothing.",
+  "not_on_tablet": "TABLET ONLY (android-home-bridge.js `perform`; the iPhone never emits it): this tablet cannot switch this kind of device yet (TP-Link from a tablet is W2); it is controlled from the phone. Nothing was sent.",
+  "not_household": "TABLET ONLY (Android TabletHa via android-home-bridge.js; the iPhone never emits it): the device is not in this tablet's pulled household list (nobody chose it on a phone, or it was removed while the page was open), so the tablet sent nothing.",
+  "kid_tablet": "TABLET ONLY (Android TabletHa via android-home-bridge.js; the iPhone never emits it): this is a kid tablet, so the tablet refuses every Smart Home action at action time and sent nothing. The widget is not drawn there; a direct call is answered with this."
+ },
+ "methods": {
+  "sweep": {
+   "args": {},
+   "replies": {
+    "found": {
+     "ok": true,
+     "permission": "granted",
+     "findings": [
+      {
+       "source": "tplink-legacy",
+       "ip": "192.168.86.29",
+       "port": 9999,
+       "reply": "d0f281f88bff9af7d5ef94b6d1b4c09fec95e68fe187e8caf08ba9c8a4cdacdffdc7e5a6c9afc9acc9e9a4c5aecbb99bb795f897f396fad8e2c088dbeadaefc792c1e8cae6c4a9c8ab89b391a494aeeddae0a2e4de9fdee4a6e4de9ddefcd0f286ff8feac8f2d099d682acffb2f3a1f5a5e9bcfba8ffb6e2a1e9cbe7c5b7d2bedfa6f98afe9feb8eac96a6dba6db"
+      }
+     ]
+    },
+    "none": {
+     "ok": true,
+     "permission": "granted",
+     "findings": []
+    },
+    "permission_denied": {
+     "ok": false,
+     "permission": "denied",
+     "findings": [],
+     "reason": "permission_denied"
+    },
+    "off_home_wifi": {
+     "ok": false,
+     "permission": "unknown",
+     "findings": [],
+     "reason": "off_home_wifi"
+    }
+   }
+  },
+  "signInTplink": {
+   "args": {
+    "scope": "string",
+    "probes": "[{ip: string, lv: 1|2|null}] - up to maxProbes of the household's KLAP devices; the typed sign-in is SAVED only when one accepts it (John 10-11)"
+   },
+   "maxProbes": 4,
+   "note": "Opens the NATIVE secure sheet (John 10-08: iPhone style). Takes no email or password from JS, ever. The sheet stays open while the sign-in is checked against probes and shows the outcome itself (John 10-11); the reply is the final outcome: stored, or why not (nothing saved), or cancelled.",
+   "replies": {
+    "stored": {
+     "ok": true,
+     "stored": [
+      "klap1",
+      "klap2"
+     ]
+    },
+    "cancelled": {
+     "ok": false,
+     "reason": "cancelled"
+    },
+    "wrong_sign_in": {
+     "ok": false,
+     "reason": "wrong_sign_in"
+    },
+    "unreachable": {
+     "ok": false,
+     "reason": "unreachable"
+    },
+    "no_device": {
+     "ok": false,
+     "reason": "no_device"
+    }
+   }
+  },
+  "hasKeys": {
+   "args": {
+    "scope": "string"
+   },
+   "replies": {
+    "yes": {
+     "ok": true,
+     "hasKeys": true
+    },
+    "no": {
+     "ok": true,
+     "hasKeys": false
+    }
+   }
+  },
+  "perform": {
+   "args": {
+    "scope": "string",
+    "ip": "string",
+    "via": "legacy | klap",
+    "lv": "1 | 2 | null (klap only: discovery's login version)",
+  "family": "iot | smart (klap only: the command set, from discovery's device_type - SMART.* is smart; omitted = iot)",
+    "action": "read | relay | brightness",
+    "value": "relay: boolean; brightness: integer 1-100 (clamped); read: absent"
+   },
+   "note": "Every reply carries the state the device CONFIRMED after the action (Controls shows a toggle's new state only from this).",
+   "replies": {
+    "ok_dimmer": {
+     "ok": true,
+     "state": {
+      "on": true,
+      "brightness": 25,
+      "alias": "Family Room Lamp"
+     }
+    },
+    "ok_plug": {
+     "ok": true,
+     "state": {
+      "on": false,
+      "alias": "Coffee Maker"
+     }
+    },
+    "not_signed_in": {
+     "ok": false,
+     "reason": "not_signed_in"
+    },
+    "wrong_sign_in": {
+     "ok": false,
+     "reason": "wrong_sign_in"
+    },
+    "unreachable": {
+     "ok": false,
+     "reason": "unreachable"
+    },
+    "device_error": {
+     "ok": false,
+     "reason": "device_error"
+    }
+   }
+  },
+  "forgetAll": {
+   "args": {},
+   "note": "Called from session-manager signOut().",
+   "replies": {
+    "ok": {
+     "ok": true,
+     "removed": 1
+    }
+   }
+  },
+  "reconcile": {
+   "args": {
+    "scope": "string | null (null = signed out)"
+   },
+   "note": "Called where every boot settles its auth state.",
+   "replies": {
+    "ok": {
+     "ok": true,
+     "removed": 0
+    }
+   }
+  },
+  "haDetect": {
+   "args": {
+    "tabletUrls": "[string] - the household tablets' synced home_assistant.core.haBaseUrl values"
+   },
+   "note": "HA-1 (U 10-12). Tablet addresses first (no Bonjour asked when any is known), then Bonjour _home-assistant._tcp. baseUrl is where HA REALLY answered (one same-host redirect followed). A tablet address that does not answer from here is offered with reachable:false.",
+   "replies": {
+    "tablet": {
+     "found": [
+      {
+       "baseUrl": "http://192.168.1.5:8123",
+       "reachable": true,
+       "source": "tablet"
+      }
+     ],
+     "ok": true
+    },
+    "bonjour": {
+     "found": [
+      {
+       "baseUrl": "http://192.168.1.5:8123",
+       "name": "Home",
+       "reachable": true,
+       "source": "bonjour",
+       "uuid": "u1"
+      }
+     ],
+     "ok": true
+    },
+    "none": {
+     "found": [],
+     "ok": false,
+     "reason": "none"
+    },
+    "permission_denied": {
+     "found": [],
+     "ok": false,
+     "reason": "permission_denied"
+    }
+   }
+  },
+  "haCheckAddress": {
+   "args": {
+    "address": "string - what the person typed; no port typed = :8123 then :80 on that one address"
+   },
+   "replies": {
+    "typed": {
+     "found": [
+      {
+       "baseUrl": "http://10.0.0.9:80",
+       "reachable": true,
+       "source": "typed"
+      }
+     ],
+     "ok": true
+    },
+    "not_home_assistant": {
+     "found": [],
+     "ok": false,
+     "reason": "not_home_assistant"
+    }
+   }
+  },
+  "haSweep": {
+   "args": {
+    "tabletUrls": "[string] - REFUSED (sweep_refused) when any is known (O condition 2)",
+    "after": "string - which earlier step failed, logged"
+   },
+   "note": "The LAST resort, only on the person's tap: the phone's /24 on :8123, GET /manifest.json only (John 10-11, HA detection only).",
+   "replies": {
+    "found": {
+     "found": [
+      {
+       "baseUrl": "http://192.168.1.7:8123",
+       "reachable": true,
+       "source": "sweep"
+      }
+     ],
+     "ok": true
+    },
+    "none": {
+     "found": [],
+     "ok": false,
+     "reason": "none"
+    },
+    "sweep_refused": {
+     "found": [],
+     "ok": false,
+     "reason": "sweep_refused"
+    },
+    "off_home_wifi": {
+     "found": [],
+     "ok": false,
+     "reason": "off_home_wifi"
+    }
+   }
+  },
+  "haSignIn": {
+   "args": {
+    "scope": "string",
+    "baseUrl": "string - a found or typed base"
+   },
+   "note": "Opens the NATIVE sheet on HA's own login page (the host shown in the sheet's own chrome, O condition 2). Takes no credentials from JS. Keeps the refresh token only, in the Keychain, this device only.",
+   "replies": {
+    "signed_in": {
+     "baseUrl": "http://192.168.1.5:8123",
+     "ok": true
+    },
+    "cancelled": {
+     "ok": false,
+     "reason": "cancelled"
+    },
+    "ha_refused": {
+     "ok": false,
+     "reason": "ha_refused"
+    },
+    "unreachable": {
+     "ok": false,
+     "reason": "unreachable"
+    }
+   }
+  },
+  "haStatus": {
+   "args": {
+    "scope": "string"
+   },
+   "replies": {
+    "signed_in": {
+     "baseUrl": "http://192.168.1.5:8123",
+     "ok": true,
+     "signedIn": true
+    },
+    "signed_out": {
+     "ok": true,
+     "signedIn": false
+    }
+   }
+  },
+  "haInventory": {
+   "args": {
+    "scope": "string"
+   },
+   "note": "Areas + entities joined from HA's registries; id = the entity REGISTRY id (device_key ha:<id>, HC c66038599). Kind is mapped by the JS importer only. skipped = disabled/hidden/unregistered entities.",
+   "replies": {
+    "ok": {
+     "areas": [
+      {
+       "areaId": "dining_room",
+       "name": "Dining Room"
+      }
+     ],
+     "entities": [
+      {
+       "areaId": "dining_room",
+       "brightnessPct": 40,
+       "deviceId": "dev0000000000000000000000000001",
+       "entityId": "light.dining_chandelier",
+       "id": "0a1b2c3d4e5f40718293a4b5c6d7e8f9",
+       "manufacturer": "Zooz",
+       "model": "ZEN72",
+       "name": "Dining chandelier",
+       "state": "on"
+      }
+     ],
+     "ok": true,
+     "skipped": 2
+    },
+    "ha_signed_out": {
+     "areas": [],
+     "entities": [],
+     "ok": false,
+     "reason": "ha_signed_out",
+     "skipped": 0
+    },
+    "unreachable": {
+     "areas": [],
+     "entities": [],
+     "ok": false,
+     "reason": "unreachable",
+     "skipped": 0
+    },
+    "device_error": {
+     "areas": [],
+     "entities": [],
+     "ok": false,
+     "reason": "device_error",
+     "skipped": 0
+    }
+   }
+  },
+  "haPerform": {
+   "args": {
+    "scope": "string",
+    "entityId": "string",
+    "action": "relay | brightness | cover_open | cover_close | cover_stop",
+    "value": "relay: boolean; brightness: integer 1-100 (lights only); cover_*: none (covers only)"
+   },
+   "note": "Lights, switches and fans; covers take only cover_* and only covers take them (garage doors, U 10-13). Anything else not_controllable, nothing sent. The state is READ BACK from HA after the call; a cover's reply carries HA's own word and last_changed.",
+   "replies": {
+    "ok_dimmer": {
+     "ok": true,
+     "state": {
+      "brightness": 40,
+      "on": true
+     }
+    },
+    "ok_switch": {
+     "ok": true,
+     "state": {
+      "on": false
+     }
+    },
+    "ok_garage": {
+     "ok": true,
+     "state": {
+      "lastChanged": "2026-10-13T23:00:00+00:00",
+      "on": true,
+      "word": "opening"
+     }
+    },
+    "ha_signed_out": {
+     "ok": false,
+     "reason": "ha_signed_out"
+    },
+    "unreachable": {
+     "ok": false,
+     "reason": "unreachable"
+    },
+    "device_error": {
+     "ok": false,
+     "reason": "device_error"
+    },
+    "not_controllable": {
+     "ok": false,
+     "reason": "not_controllable"
+    }
+   }
+  }
+ }
+}

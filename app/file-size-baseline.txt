@@ -1,0 +1,63 @@
+# Grandfathered oversized Kotlin files: '<allowed-lines> <path relative to src/main/java>'.
+# Enforced by file-size-gate.gradle (limit = allowed-lines + 100 slack; new files: 800).
+# Shrink this list over time — never grow it without review.
+# ⚠️ These ceilings are BRANCH-LOCAL — regenerated from the sizes on the branch named
+# below. This file travels between branches; the same file commonly differs by tens of
+# lines across them. Do not regenerate on a different branch to 'fix' a mismatch.
+# generated-on-branch: feature-voice
+3346 com/dashieapp/Dashie/halite/videofeed/VideoFeedOverlayManager.kt
+3025 com/dashieapp/Dashie/halite/music/sendspin/SyncAudioPlayer.kt
+2909 com/dashieapp/Dashie/halite/videofeed/VideoFeedCard.kt
+2684 com/dashieapp/Dashie/MainActivity.kt
+2432 com/dashieapp/Dashie/halite/voice/VoicePipelineCoordinator.kt
+2019 com/dashieapp/Dashie/sidebar/NativeSidebarController.kt
+1984 com/dashieapp/Dashie/halite/voice/HaliteVoiceController.kt
+1934 com/dashieapp/Dashie/halite/wiring/MusicComponentWiring.kt
+1885 com/dashieapp/Dashie/halite/settings/schema/wiring/SettingsCallbackWiring.kt
+1734 com/dashieapp/Dashie/halite/screensaver/PhotoSlideshowView.kt
+1589 com/dashieapp/Dashie/halite/Camera2MotionVideoSource.kt
+1587 com/dashieapp/Dashie/MainBroadcastManager.kt
+1563 com/dashieapp/Dashie/halite/music/MusicPlayerStripRenderer.kt
+1509 com/k2fsa/sherpa/onnx/OfflineRecognizer.kt
+1503 com/dashieapp/Dashie/halite/music/SpeakerGroupDrawer.kt
+1495 com/dashieapp/Dashie/halite/HaliteScreenController.kt
+1479 com/dashieapp/Dashie/halite/ScreenDimmer.kt
+1475 com/dashieapp/Dashie/halite/DashieWebViewClient.kt
+1421 com/dashieapp/Dashie/halite/diagnostics/MemoryMonitor.kt
+1375 com/dashieapp/Dashie/halite/RtspCameraServer2.kt
+1281 com/dashieapp/Dashie/halite/music/MusicPlayerOverlayManager.kt
+1253 com/dashieapp/Dashie/halite/sidebar/SidebarScreensaverDialogs.kt
+1252 com/dashieapp/Dashie/halite/HaLoginActivity.kt
+1251 com/dashieapp/Dashie/halite/music/MusicPlayerCard.kt
+1202 com/dashieapp/Dashie/controlcenter/ControlCenterOverlay.kt
+1197 com/dashieapp/Dashie/halite/screensaver/WeatherDataProvider.kt
+1185 com/dashieapp/Dashie/MainPermissionDelegate.kt
+1167 com/dashieapp/Dashie/halite/preferences/VoicePreferences.kt
+1165 com/dashieapp/Dashie/halite/sidebar/dialogs/LockDialogs.kt
+1143 com/dashieapp/Dashie/halite/sidebar/DialogPickers.kt
+1126 com/dashieapp/Dashie/halite/voice/HaVoiceService.kt
+1122 com/dashieapp/Dashie/halite/CameraMotionDetector.kt
+1107 com/dashieapp/Dashie/webview/delegates/JsBridgeVoiceDelegate.kt
+1064 com/dashieapp/Dashie/halite/preferences/ConnectionPreferences.kt
+1063 com/dashieapp/Dashie/halite/screensaver/WeatherClockOverlayView.kt
+1061 com/dashieapp/Dashie/webview/delegates/JsBridgeSystemDelegate.kt
+1060 com/dashieapp/Dashie/halite/KioskCssInjector.kt
+1057 com/dashieapp/Dashie/halite/music/sendspin/SendSpinClient.kt
+1049 com/dashieapp/Dashie/halite/settings/adapters/SettingsAdapter.kt
+1046 com/dashieapp/Dashie/halite/screensaver/ScreensaverPanelCoordinator.kt
+1035 com/dashieapp/Dashie/controlcenter/ControlCenterStateProvider.kt
+1001 com/dashieapp/Dashie/api/DashieApiService.kt
+992 com/dashieapp/Dashie/halite/sidebar/dialogs/MusicPlayerDialogs.kt
+990 com/dashieapp/Dashie/halite/diagnostics/CrashDiagnosticsCollector.kt
+986 com/dashieapp/Dashie/halite/music/MusicPlayerNormalRenderer.kt
+909 com/dashieapp/Dashie/api/DashieServiceManager.kt
+906 com/dashieapp/Dashie/halite/ScreenRefreshScheduler.kt
+904 com/dashieapp/Dashie/halite/music/sendspin/SendspinTimeFilter.kt
+888 com/dashieapp/Dashie/voice/recording/AudioRecordingManager.kt
+886 com/dashieapp/Dashie/halite/music/MaApiClient.kt
+878 com/dashieapp/Dashie/halite/widgets/PhotoWidgetController.kt
+860 com/dashieapp/Dashie/halite/settings/schema/wiring/DisplaySettingsWiring.kt
+828 com/dashieapp/Dashie/webview/delegates/JsBridgeDisplayDelegate.kt
+817 com/dashieapp/Dashie/halite/videofeed/FrigatePlaybackController.kt
+809 com/dashieapp/Dashie/halite/music/MusicPlayerMaximizedRenderer.kt
+805 com/dashieapp/Dashie/halite/wiring/MediaComponentWiring.kt

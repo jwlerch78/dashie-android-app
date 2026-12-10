@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Week button's calendar OUTLINE, with an empty body: `CalendarDayCountDrawable` draws the number
+  of days shown inside it (John, 2026-09-13: "It's not intuitive that the lines are a weekly view.
+  Instead, I'd like to put the number of days inside the calendar icon"). Replaces
+  ic_sidebar_calendar_week.xml, whose four vertical rules were the old interior.
+
+  🔴 IDENTICAL TO ic_sidebar_calendar.xml IN EVERY RESPECT BUT THE INTERIOR — John, twice, on the
+  Month/Week pair: "the 2 icons need to be the same size, shape, and both have the 2 little lines at
+  the top representing the traditional calendar rings." Same 24dp viewport, strokeWidth 2, round caps,
+  transparent fill, header rule (M3,9H21), ring tabs (M7,3V5 M17,3V5) and the SAME body path,
+  byte-for-byte — this is the old week path with only its four interior rules removed.
+
+  ⚠️ DO NOT re-letter or "tidy" the body path, and do not normalise its numbers to the month icon's.
+  The pair reads as a pair because the geometry is LITERALLY SHARED; a cosmetic reformat silently
+  ends that, and the difference is not visible in a diff of rendered output.
+
+  The body's free interior is y 9..21 (header rule to bottom edge) by x 3..21; the number is centred
+  at y 15 — see CalendarDayCountDrawable.BODY_CENTER_Y.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M3,9H21M7,3V5M17,3V5M6.2,21H17.8C18.9201,21 19.4802,21 19.908,20.782C20.2843,20.5903 20.5903,20.2843 20.782,19.908C21,19.4802 21,18.9201 21,17.8V8.2C21,7.07989 21,6.51984 20.782,6.09202C20.5903,5.71569 20.2843,5.40973 19.908,5.21799C19.4802,5 18.9201,5 17.8,5H6.2C5.0799,5 4.51984,5 4.09202,5.21799C3.71569,5.40973 3.40973,5.71569 3.21799,6.09202C3,6.51984 3,7.07989 3,8.2V17.8C3,18.9201 3,19.4802 3.21799,19.908C3.40973,20.2843 3.71569,20.5903 4.09202,20.782C4.51984,21 5.07989,21 6.2,21Z" />
+</vector>

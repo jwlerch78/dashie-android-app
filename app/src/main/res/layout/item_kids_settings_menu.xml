@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SettingsAppearance.KIDS_CARD's item_settings_menu: navigation, picker, value and checkmark rows on a white kid card.
+     The SAME ids as item_settings_menu (the holders bind them); only sizes, colors and the font differ. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp"
+    android:focusable="true"
+    android:clickable="true">
+
+    <ImageView
+        android:id="@+id/ivAvatar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone"
+        android:scaleType="centerCrop"
+        android:contentDescription="Member avatar" />
+
+    <View
+        android:id="@+id/vColorDot"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone"
+        android:background="@drawable/bg_cc_dot_on" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fredoka_bold"
+            android:textColor="@color/kidparent_text"
+            android:textSize="18sp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            tools:text="Tablet name" />
+
+        <TextView
+            android:id="@+id/tvSublabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/kidparent_subtext"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="Sublabel text"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- 0dp + weight, as item_settings_menu: a long value ellipsizes instead of pushing the label off. -->
+    <TextView
+        android:id="@+id/tvValue"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:gravity="end"
+        android:fontFamily="@font/fredoka_bold"
+        android:textColor="@color/kidparent_subtext"
+        android:textSize="16sp"
+        android:visibility="gone"
+        tools:text="Lerch Tablet 2"
+        tools:visibility="visible" />
+
+    <ImageView
+        android:id="@+id/ivChevron"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:src="@drawable/ic_chevron_right"
+        android:tint="@color/kidparent_detail"
+        android:contentDescription="Navigate" />
+
+</LinearLayout>

@@ -1,0 +1,44 @@
+{
+  "_comment": "Home Assistant control vectors (HC, 2026-10-14; T3). Read IN PLACE by both implementations of haPerform: the iPhone's ios/DashieHomeCore HaClient.swift (U) and the tablet's halite/smarthome/ha/HaClient.kt (Android copy byte-identical, sha-pinned). Derived from HaClient.swift as it stood at 2026-10-14. `service`: what call_service each (entity, action, value) becomes, or not_controllable (nothing sent). `state`: how an HA state object reads back. `expect`: whether a read-back state CONFIRMS the action (the settle loop stops on true). Change one implementation, change this file, and the other one's test goes red.",
+  "service": [
+    {"entityId": "light.dining", "action": "relay", "value": true, "call": {"service": "turn_on", "service_data": {}}},
+    {"entityId": "switch.office", "action": "relay", "value": false, "call": {"service": "turn_off", "service_data": {}}},
+    {"entityId": "fan.bedroom", "action": "relay", "value": true, "call": {"service": "turn_on", "service_data": {}}},
+    {"entityId": "light.dining", "action": "brightness", "value": 40, "call": {"service": "turn_on", "service_data": {"brightness_pct": 40}}},
+    {"entityId": "light.dining", "action": "brightness", "value": 0, "call": {"service": "turn_on", "service_data": {"brightness_pct": 1}}},
+    {"entityId": "light.dining", "action": "brightness", "value": 250, "call": {"service": "turn_on", "service_data": {"brightness_pct": 100}}},
+    {"entityId": "cover.garage_door", "action": "cover_open", "value": null, "call": {"service": "open_cover", "service_data": {}}},
+    {"entityId": "cover.garage_door", "action": "cover_close", "value": null, "call": {"service": "close_cover", "service_data": {}}},
+    {"entityId": "cover.garage_door", "action": "cover_stop", "value": null, "call": {"service": "stop_cover", "service_data": {}}},
+    {"entityId": "switch.office", "action": "brightness", "value": 40, "call": "not_controllable"},
+    {"entityId": "light.dining", "action": "relay", "value": "true", "call": "not_controllable"},
+    {"entityId": "light.dining", "action": "brightness", "value": "40", "call": "not_controllable"},
+    {"entityId": "cover.garage_door", "action": "relay", "value": true, "call": "not_controllable"},
+    {"entityId": "light.dining", "action": "cover_open", "value": null, "call": "not_controllable"},
+    {"entityId": "lock.front_door", "action": "relay", "value": true, "call": "not_controllable"},
+    {"entityId": "sensor.kitchen_temp", "action": "relay", "value": true, "call": "not_controllable"},
+    {"entityId": "light.dining", "action": "dim", "value": 40, "call": "not_controllable"}
+  ],
+  "state": [
+    {"raw": {"entity_id": "light.dining", "state": "on", "attributes": {"brightness": 102}}, "reads": {"on": true, "brightness": 40}},
+    {"raw": {"entity_id": "light.dining", "state": "on", "attributes": {"brightness": 128}}, "reads": {"on": true, "brightness": 50}},
+    {"raw": {"entity_id": "light.dining", "state": "off", "attributes": {}}, "reads": {"on": false}},
+    {"raw": {"entity_id": "light.dining", "state": "unavailable", "attributes": {}}, "reads": {"on": false}},
+    {"raw": {"entity_id": "switch.office", "state": "on", "attributes": {}}, "reads": {"on": true}},
+    {"raw": {"entity_id": "cover.garage_door", "state": "opening", "last_changed": "2026-10-13T23:00:00+00:00", "attributes": {}}, "reads": {"on": true, "word": "opening", "lastChanged": "2026-10-13T23:00:00+00:00"}},
+    {"raw": {"entity_id": "cover.garage_door", "state": "closing", "last_changed": "2026-10-13T22:30:00+00:00", "attributes": {}}, "reads": {"on": true, "word": "closing", "lastChanged": "2026-10-13T22:30:00+00:00"}},
+    {"raw": {"entity_id": "cover.garage_door", "state": "closed", "last_changed": "2026-10-13T22:00:00+00:00", "attributes": {}}, "reads": {"on": false, "word": "closed", "lastChanged": "2026-10-13T22:00:00+00:00"}},
+    {"raw": {"entity_id": "cover.garage_door", "state": "unavailable", "attributes": {}}, "reads": {"on": false, "word": "unavailable"}}
+  ],
+  "expect": [
+    {"entityId": "light.dining", "action": "relay", "value": true, "state": {"on": true}, "confirms": true},
+    {"entityId": "light.dining", "action": "relay", "value": true, "state": {"on": false}, "confirms": false},
+    {"entityId": "light.dining", "action": "brightness", "value": 40, "state": {"on": true, "brightness": 41}, "confirms": true},
+    {"entityId": "light.dining", "action": "brightness", "value": 40, "state": {"on": true, "brightness": 42}, "confirms": false},
+    {"entityId": "light.dining", "action": "brightness", "value": 40, "state": {"on": true}, "confirms": false},
+    {"entityId": "cover.garage_door", "action": "cover_open", "value": null, "state": {"on": true, "word": "opening"}, "confirms": true},
+    {"entityId": "cover.garage_door", "action": "cover_open", "value": null, "state": {"on": false, "word": "closed"}, "confirms": false},
+    {"entityId": "cover.garage_door", "action": "cover_stop", "value": null, "state": {"on": true, "word": "open"}, "confirms": true},
+    {"entityId": "cover.garage_door", "action": "cover_stop", "value": null, "state": {"on": true, "word": "closing"}, "confirms": false}
+  ]
+}

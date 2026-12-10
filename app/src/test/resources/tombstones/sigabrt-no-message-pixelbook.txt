@@ -1,0 +1,47 @@
+# sigabrt-no-message-pixelbook.txt
+# Verbatim from prod diagnostics_reports 2bb5b80c-a1bd-4dde-ac10-2945c00f0aa3 (device 00703cdf, 2026-09-06T05:30:40.476425+00:00).
+# Copied by script, never retyped — a retyped tombstone loses the separator bytes, which is
+# exactly the detail the parser turns on.
+#
+# SIGABRT with no message, Pixelbook (ChromeOS Android container). Thread name follows.
+# ─── first 40 lines of the OS TRACE section, unmodified ───
+Cgoogle/eve/eve_cheets:13/R144-16503.94.0/16108562:user/release-keys
+0""2026-09-06 01:30:33.096559701-0400(
+NB(u:r:untrusted_app:s0:c75,c256,c512,c768
+com.dashieapp.DashieR 
+SIGABRT
+SI_QUEUE
+Chrome_InProcGp
+syscall(
+2./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc"
+"A__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc"
+"MNonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*)(
+2./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc"|
+pthread_mutex_lock(t2./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+2R/system/product/app/WebViewGoogleRelease/WebViewGoogleRelease.apk!libmonochrome.so8
+B(b175eb3fb7639b039abec0ac1a49bb7f4946c7f8"
+__pthread_start(void*)(=2./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc"x
+__start_thread(72./apex/com.android.runtime/lib64/bionic/libc.soB b3df1799145b42ff3706e331599855fc0
+Chrome_ChildIOT
+__epoll_pwait(

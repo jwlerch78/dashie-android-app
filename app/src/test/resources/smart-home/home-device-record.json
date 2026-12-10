@@ -1,0 +1,18 @@
+{
+  "device_key": "id:3fa1c2de-0000-4c12-9a55-c120c120c120",
+  "record": {
+    "ip": "192.168.86.245",
+    "name": "TP-Link Tapo C120",
+    "brand": "TP-Link Tapo",
+    "model": "C120",
+    "kind": "CAMERA",
+    "haDomain": "camera",
+    "protocols": ["onvif", "rtsp"],
+    "access": "LOCAL",
+    "details": {
+      "ONVIF address": "http://192.168.86.245:2020/onvif/device_service",
+      "Stream": "Needs the camera's own login (e.g. Tapo \"Camera Account\")"
+    },
+    "stableId": "3fa1c2de-0000-4c12-9a55-c120c120c120"
+  }
+}

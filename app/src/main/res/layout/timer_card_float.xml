@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Running timer — the floating pill (board row 63, ruling 2, option C).
+
+  Replaces timer_card_minimized.xml. The design's reasoning for the change, verbatim: *"Today's
+  pill isn't too small, it's anonymous."* It showed a slot number and a time, so with three timers
+  minimized — which the app does on its own at three — nothing on screen said which one was the
+  pasta or how far along it was. This adds the name and a progress bar for ~40 dp of width.
+
+  🔴 NO EXPAND BUTTON, on purpose: *"a tap anywhere on the pill opens it, so it carries no icon."*
+  That makes TimerCard's tap-without-drag branch the pill's ONLY route back to the full card, not a
+  convenience — TimerCardTapTest exists to keep it that way.
+
+  Colors come from TimerCardRenderer.Palette; see timer_card_expanded.xml's note.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/timer_float_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:elevation="16dp"
+    android:outlineProvider="background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:minHeight="49dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="14dp">
+
+        <TextView
+            android:id="@+id/timer_slot_badge_float"
+            android:includeFontPadding="false"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/slot_badge_background"
+            android:gravity="center"
+            android:text="1"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/timer_label_float"
+            android:includeFontPadding="false"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:letterSpacing="0.04"
+            android:maxLines="1"
+            android:text="TIMER 1"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/timer_time_float"
+            android:includeFontPadding="false"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFeatureSettings="tnum"
+            android:text="5:00"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/timer_progress_float"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:max="100" />
+</LinearLayout>

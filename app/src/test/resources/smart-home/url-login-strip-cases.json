@@ -1,0 +1,12 @@
+{
+  "_comment": "Shared URL-login stripping cases (HC 2026-10-15; JS_KOTLIN_CONTRACTS row 214). Each `url` is one URL; `stripped` is what both js/utils/url-logins.js stripUrlLogins() and Kotlin StreamUrlSecrets.strip() must return. The login ends at the LAST @ before the path.",
+  "cases": [
+    { "url": "rtsp://cam:s3cret@192.168.86.245:554/stream1", "stripped": "rtsp://192.168.86.245:554/stream1" },
+    { "url": "rtsp://u:p@ss@h1/x", "stripped": "rtsp://h1/x" },
+    { "url": "rtsp://user@10.0.0.5/cam/realmonitor?channel=1&subtype=0", "stripped": "rtsp://10.0.0.5/cam/realmonitor?channel=1&subtype=0" },
+    { "url": "http://me:pw@h2:8123/api", "stripped": "http://h2:8123/api" },
+    { "url": "rtsp://10.0.0.2/s", "stripped": "rtsp://10.0.0.2/s" },
+    { "url": "rtsp://10.0.0.2/path@with-at", "stripped": "rtsp://10.0.0.2/path@with-at" },
+    { "url": "rtsp://a:b@host", "stripped": "rtsp://host" }
+  ]
+}

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One Parents page tile (fragment_kid_tablet_parent.xml). Icon, words and tone are set per tile by KidTabletParentSettings. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/kidparent_tile_plain"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="4dp"
+        android:layout_marginBottom="5dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <ImageView
+            android:id="@+id/kidparentTileIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/kidparentTileTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/fredoka_bold"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/kidparent_text"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/kidparentTileSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/fredoka_bold"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="@color/kidparent_subtext"
+            android:textSize="14sp" />
+
+        <!-- The quiet third line: the app version on Software update (John 10-15). -->
+        <TextView
+            android:id="@+id/kidparentTileDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/fredoka_bold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/kidparent_detail"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/kidparentTileDot"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/kidparent_dot"
+        android:visibility="gone" />
+</FrameLayout>

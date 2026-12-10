@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A5: the youth team page's blocking progress dialog ("Removing from Dad work" / "7 of 16").
+
+  Modelled on dialog_account_delete_progress, which could not be reused: its two TextViews carry
+  hardcoded strings and NO ids, so neither the title nor a live count can be set. Both are ids here
+  because every word in this dialog comes from the payload (JS_KOTLIN_CONTRACTS row 274) and the count
+  changes on every poll.
+
+  Not cancellable — see YouthTeamRemoveDialogs.progress() for why that is a safety property, not a
+  styling choice.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:padding="32dp"
+    android:gravity="center">
+
+    <ProgressBar
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:indeterminate="true"
+        android:indeterminateTint="#FFAA00"
+        android:layout_marginBottom="20dp" />
+
+    <!-- JS's progressTitle, e.g. "Removing from Dad work". Never composed here. -->
+    <TextView
+        android:id="@+id/teamOpProgressTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="6dp" />
+
+    <!-- "7 of 16", or "…" until a total is known. -->
+    <TextView
+        android:id="@+id/teamOpProgressCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary" />
+
+</LinearLayout>

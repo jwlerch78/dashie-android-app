@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volume popout (tablet): matches JS volume-slider-popup layout at ~1.5x scale.
+     Horizontal row: left column (slider + step controls) | mute circle | mic circle.
+     Wrapped in a HorizontalScrollView so small-portrait screens (e.g. Lenovo Smart
+     Clock 2 at 480x800) can still reach the right-side mute/mic buttons by swiping;
+     on wide screens the content fits without scrolling. -->
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sidebar_popout"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="480dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="20dp"
+        android:gravity="center_vertical">
+
+        <!-- Left column: slider on top, step controls below -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Slider track -->
+            <SeekBar
+                android:id="@+id/volumeSlider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="10"
+                android:progress="5"
+                android:progressTint="@color/dashie_orange"
+                android:thumbTint="@color/dashie_orange"
+                android:layout_marginBottom="14dp" />
+
+            <!-- Step controls: [-] [6] [+] centered -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Minus button (orange filled circle, white icon) -->
+                <TextView
+                    android:id="@+id/volumeBtnMinus"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:text="−"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:background="@drawable/bg_popout_circle_btn_orange"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Level number -->
+                <TextView
+                    android:id="@+id/volumeLevel"
+                    android:layout_width="44dp"
+                    android:layout_height="wrap_content"
+                    android:text="5"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center" />
+
+                <!-- Plus button (orange filled circle, white icon) -->
+                <TextView
+                    android:id="@+id/volumeBtnPlus"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:text="+"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:gravity="center"
+                    android:background="@drawable/bg_popout_circle_btn_orange"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Speaker mute toggle (56dp circle with visible bg) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+        <ImageView
+                android:id="@+id/volumeMuteBtn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_volume_up"
+                android:background="@drawable/bg_popout_circle_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Mute Speaker" />
+
+            <!-- Spacer matching volumeAlertsLabel so all three circles align. -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp" />
+        </LinearLayout>
+
+        <!-- Mic mute toggle (56dp circle with visible bg) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+        <ImageView
+                android:id="@+id/volumeMicBtn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_mic_on"
+                android:background="@drawable/bg_popout_circle_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Mute Microphone" />
+
+            <!-- Spacer matching volumeAlertsLabel so all three circles align. -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="16dp" />
+        </LinearLayout>
+
+        <!-- Alert LEVEL control (John, 2026-09-23). Was a mute toggle; a tap now cycles
+             Off - Quiet - Normal - Loud, and the label beneath names the level when it is not
+             Normal. Governs video-feed chimes AND the timer alarm, which is why it is worth a
+             label: the level is shared, so it should be legible rather than inferred.
+
+             The cell is a vertical box because the label has to sit under the circle. Its
+             siblings (speaker, mic) are bare 56dp ImageViews, so LABEL_HEIGHT below is mirrored
+             by a matching spacer under each of them - otherwise this cell is taller and the row
+             centres the three circles at different heights. -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/volumeAlertsBtn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:padding="12dp"
+                android:src="@drawable/ic_alert_bell"
+                android:background="@drawable/bg_popout_circle_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Alert level" />
+
+            <TextView
+                android:id="@+id/volumeAlertsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="14dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.05"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#FF9500" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</HorizontalScrollView>

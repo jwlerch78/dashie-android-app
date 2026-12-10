@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Promo code entry — FIVE CHARACTERS, letters or digits.
+
+  Deliberately mirrors dialog_pin_entry.xml's construction (hidden EditText behind tappable boxes,
+  auto-submit at length) so the two feel like one product, and reuses its @drawable/pin_digit_box
+  rather than forking a near-identical drawable.
+
+  🔴 THE BOX COUNT IS NOT IN THIS FILE. John set 3 letters on 2026-09-11, 5 on 2026-09-13, and allowed
+  DIGITS on 2026-09-17 ("2FREE or HOME8"). PromoCodeDialog adds PromoCodeClient.CODE_LENGTH boxes
+  (item_promo_letter_box.xml) to codeContainer and caps the hidden input at the same number. The dialog
+  is 320dp so five 44dp boxes fit (it was 280dp, which held three).
+
+  🔴 THE HIDDEN INPUT STAYS capitalised TEXT (textCapCharacters), which already admits digits. Do NOT
+  change it to a number inputType now that digits are legal: that would make the LETTERS unenterable
+  on a soft keyboard and, on a TV remote, silently impossible — the same trap this comment warned
+  about before, in the other direction. The id and the drawable are unchanged on purpose; only the
+  character class moved, in PromoCodeClient.FORMAT.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/dialog_background"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/dialogTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Enter promo code"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/dialogSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:text="Five letters or numbers"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary" />
+
+    <!-- Filled by PromoCodeDialog.inflateLetterBoxes: CODE_LENGTH × item_promo_letter_box. -->
+    <LinearLayout
+        android:id="@+id/codeContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal" />
+
+    <!-- Off-screen by size, not by visibility=gone: a GONE view cannot take focus, so the
+         keyboard would never open. Same trick as dialog_pin_entry.xml. The length cap is an
+         InputFilter set from PromoCodeClient.CODE_LENGTH in PromoCodeDialog. -->
+    <EditText
+        android:id="@+id/hiddenCodeInput"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:inputType="textCapCharacters"
+        android:background="@android:color/transparent"
+        android:textColor="@android:color/transparent"
+        android:cursorVisible="false"
+        android:importantForAutofill="no"
+        android:autofillHints=""
+        android:contentDescription="Promo code" />
+
+    <!-- The server's `message` is rendered here VERBATIM. Never re-derive copy from `reason`:
+         "no such code" and "disabled" deliberately share one string so the UI cannot reveal
+         whether a code exists (John's Q6 ruling). -->
+    <TextView
+        android:id="@+id/textError"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:textSize="13sp"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyleSmall"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="14dp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/buttonCancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Cancel"
+        android:focusable="true" />
+
+    <!-- SUCCESS STATE (PC s2, 2026-09-13). Replaces everything above once a code is redeemed, so a
+         good code no longer looks like a cancelled dialog. Same three lines as the web wizard's
+         success screen: the code's heading, the server's day line in orange, the campaign's own
+         sentence. All server copy, filled by PromoCodeDialog.showSuccess. -->
+    <LinearLayout
+        android:id="@+id/successContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/successTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/successHighlight"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/dashie_orange" />
+
+        <TextView
+            android:id="@+id/successBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:textColor="@color/text_primary"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/buttonOk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="OK"
+            android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>

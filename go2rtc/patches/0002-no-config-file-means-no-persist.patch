@@ -1,0 +1,23 @@
+diff --git a/internal/app/config.go b/internal/app/config.go
+index 0f95894..b881e49 100644
+--- a/internal/app/config.go
++++ b/internal/app/config.go
+@@ -1,7 +1,6 @@
+ package app
+ 
+ import (
+-	"errors"
+ 	"os"
+ 	"path/filepath"
+ 	"strings"
+@@ -23,7 +22,9 @@ var configMu sync.Mutex
+ 
+ func PatchConfig(path []string, value any) error {
+ 	if ConfigPath == "" {
+-		return errors.New("config file disabled")
++		// Dashie fork: no config file means "do not persist", not an error. Streams are created per relay session
++		// through the API and must NEVER be written to disk (their source URL carries the camera login).
++		return nil
+ 	}
+ 
+ 	configMu.Lock()

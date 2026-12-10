@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kid tablet person switcher (John, 2026-09-28: "put it in a colored circle"). The fill here is the
+     fallback; SidebarStripView / BottomBarController repaint it with the theme accent at runtime. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/dashie_orange" />
+        </shape>
+    </item>
+</ripple>

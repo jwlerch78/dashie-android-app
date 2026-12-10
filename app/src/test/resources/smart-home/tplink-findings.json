@@ -1,0 +1,202 @@
+{
+  "_about": "Raw TP-Link discovery replies (hex) and the {device_key, record} each must become. Read by the tablet (Kotlin TplinkFindingContractTest: TplinkProbe.parse* -> DeviceClassifier -> HomeDeviceRecord.toRow) and the phone (js/data/smart-home/finding-normaliser.js). Byte-identical copy in the Android test resources, sha256 pinned in both. Contract row 169.",
+  "cases": [
+    {
+      "name": "legacy plug (HS105), MAC with colons",
+      "source": "tplink-legacy",
+      "port": 9999,
+      "ip": "192.168.86.29",
+      "reply": "d0f281f88bff9af7d5ef94b6d1b4c09fec95e68fe187e8caf08ba9c8a4cdacdffdc7e5a6c9afc9acc9e9a4c5aecbb99bb795f897f396fad8e2c088dbeadaefc792c1e8cae6c4a9c8ab89b391a494aeeddae0a2e4de9fdee4a6e4de9ddefcd0f286ff8feac8f2d099d682acffb2f3a1f5a5e9bcfba8ffb6e2a1e9cbe7c5b7d2bedfa6f98afe9feb8eac96a6dba6db",
+      "expected": {
+        "device_key": "id:50c7bfaabbcc",
+        "record": {
+          "ip": "192.168.86.29",
+          "name": "Coffee Maker",
+          "brand": "TP-Link Kasa",
+          "model": "HS105(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "switch",
+          "protocols": [
+            "tplink-legacy"
+          ],
+          "access": "LOCAL",
+          "details": {
+            "Type": "IOT.SMARTPLUGSWITCH"
+          },
+          "stableId": "50c7bfaabbcc"
+        }
+      }
+    },
+    {
+      "name": "legacy bulb: mic_mac / mic_type, a KL model is a light",
+      "source": "tplink-legacy",
+      "port": 9999,
+      "ip": "192.168.86.41",
+      "reply": "d0f281f88bff9af7d5ef94b6d1b4c09fec95e68fe187e8caf08ba9c8a4cdacdffdc7e5b5daa8cba381ad8fe28de98ce0c2f8da91ddecdfefc792c1e8cae6c4a9c0a3fc91f093b18ba9e8a9eba9eaa9eda9eca999ab89a587ea83e0bfcbb2c2a785bf9dd49bcfe1b2ffbeecb8faafe3a183fe83fe",
+      "expected": {
+        "device_key": "id:aabbccddee02",
+        "record": {
+          "ip": "192.168.86.41",
+          "name": "Porch",
+          "brand": "TP-Link Kasa",
+          "model": "KL130(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "light",
+          "protocols": [
+            "tplink-legacy"
+          ],
+          "access": "LOCAL",
+          "details": {
+            "Type": "IOT.SMARTBULB"
+          },
+          "stableId": "aabbccddee02"
+        }
+      }
+    },
+    {
+      "name": "KLAP dimmer (HS220), no alias in discovery, lv 2",
+      "source": "tplink-klap",
+      "port": 20002,
+      "ip": "192.168.86.31",
+      "reply": "0200000101e51100c69c4ab0d2b5f2b87b22726573756c74223a7b226465766963655f6964223a2238303036414142424343444445454646222c226465766963655f74797065223a22494f542e534d415254504c5547535749544348222c226465766963655f6d6f64656c223a22485332323028555329222c226970223a223139322e3136382e38362e3331222c226d6163223a2241412d42422d43432d44442d45452d3031222c226d67745f656e63727970745f7363686d223a7b2269735f737570706f72745f6874747073223a66616c73652c22656e63727970745f74797065223a224b4c4150222c22687474705f706f7274223a38302c226c76223a327d7d2c226572726f725f636f6465223a307d",
+      "klapLoginVersion": 2,
+      "expected": {
+        "device_key": "id:aabbccddee01",
+        "record": {
+          "ip": "192.168.86.31",
+          "name": "TP-Link HS220(US)",
+          "brand": "TP-Link Kasa",
+          "model": "HS220(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "light",
+          "protocols": [
+            "tplink-klap"
+          ],
+          "access": "NEEDS_ACCOUNT",
+          "details": {
+            "Encryption": "KLAP",
+            "Type": "IOT.SMARTPLUGSWITCH"
+          },
+          "stableId": "aabbccddee01"
+        }
+      }
+    },
+    {
+      "name": "KLAP IOT device without lv uses login v1",
+      "source": "tplink-klap",
+      "port": 20002,
+      "ip": "192.168.86.33",
+      "reply": "0200000101e51100c69c4ab0d2b5f2b87b22726573756c74223a7b226465766963655f74797065223a22494f542e534d415254504c5547535749544348222c226465766963655f6d6f64656c223a22485332303028555329222c226d6163223a2241412d42422d43432d44442d45452d3033222c226d67745f656e63727970745f7363686d223a7b2269735f737570706f72745f6874747073223a66616c73652c22656e63727970745f74797065223a224b4c4150222c22687474705f706f7274223a38307d7d2c226572726f725f636f6465223a307d",
+      "klapLoginVersion": 1,
+      "expected": {
+        "device_key": "id:aabbccddee03",
+        "record": {
+          "ip": "192.168.86.33",
+          "name": "TP-Link HS200(US)",
+          "brand": "TP-Link Kasa",
+          "model": "HS200(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "switch",
+          "protocols": [
+            "tplink-klap"
+          ],
+          "access": "NEEDS_ACCOUNT",
+          "details": {
+            "Encryption": "KLAP",
+            "Type": "IOT.SMARTPLUGSWITCH"
+          },
+          "stableId": "aabbccddee03"
+        }
+      }
+    },
+    {
+      "name": "Tapo plug (SMART.*) is always login v2 and brand Tapo",
+      "source": "tplink-klap",
+      "port": 20002,
+      "ip": "192.168.86.52",
+      "reply": "0200000101e51100c69c4ab0d2b5f2b87b22726573756c74223a7b226465766963655f74797065223a22534d4152542e5441504f504c5547222c226465766963655f6d6f64656c223a22503132354d28555329222c226d6163223a2241412d42422d43432d44442d45452d3034222c226d67745f656e63727970745f7363686d223a7b2269735f737570706f72745f6874747073223a66616c73652c22656e63727970745f74797065223a224b4c4150222c22687474705f706f7274223a38302c226c76223a327d7d2c226572726f725f636f6465223a307d",
+      "klapLoginVersion": 2,
+      "expected": {
+        "device_key": "id:aabbccddee04",
+        "record": {
+          "ip": "192.168.86.52",
+          "name": "TP-Link P125M(US)",
+          "brand": "TP-Link Tapo",
+          "model": "P125M(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "switch",
+          "protocols": [
+            "tplink-klap"
+          ],
+          "access": "NEEDS_ACCOUNT",
+          "details": {
+            "Encryption": "KLAP",
+            "Type": "SMART.TAPOPLUG"
+          },
+          "stableId": "aabbccddee04"
+        }
+      }
+    },
+    {
+      "name": "no MAC in the reply: keyed by brand and IP",
+      "source": "tplink-legacy",
+      "port": 9999,
+      "ip": "192.168.86.40",
+      "reply": "d0f281f88bff9af7d5ef94b6d1b4c09fec95e68fe187e8caf08ba9c8a4cdacdffdc7e5a9c8a5d5f7dbf994fb9ffa96b48eace4b786b685adf8ab82a08caedaa3d3b694ae8cc58adef0a3eeaffda9f9b5e0a7f4a3eabefdb597ea97ea",
+      "expected": {
+        "device_key": "ip:TP-Link Kasa|192.168.86.40",
+        "record": {
+          "ip": "192.168.86.40",
+          "name": "Lamp",
+          "brand": "TP-Link Kasa",
+          "model": "HS103(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "switch",
+          "protocols": [
+            "tplink-legacy"
+          ],
+          "access": "LOCAL",
+          "details": {
+            "Type": "IOT.SMARTPLUGSWITCH"
+          }
+        }
+      }
+    },
+    {
+      "name": "garbage reply is dropped, not guessed",
+      "source": "tplink-legacy",
+      "port": 9999,
+      "ip": "192.168.86.99",
+      "reply": "00ff00ff",
+      "expected": null
+    },
+    {
+      "name": "real-shaped HS220 (John's dimmers, 10-09): SMART.KASASWITCH + KLAP lv 2, the full real key set, sentinel ids",
+      "source": "tplink-klap",
+      "port": 20002,
+      "ip": "192.168.86.35",
+      "klapLoginVersion": 2,
+      "reply": "02000001019e1100000000053eab116b7b22726573756c74223a7b226465766963655f6964223a22383030364649585455524530303030303030303030303030303030303030303030303030303035222c226f776e6572223a2246495854555245304f574e45523048415348304e4f54305245414c303030303035222c226465766963655f74797065223a22534d4152542e4b415341535749544348222c226465766963655f6d6f64656c223a22485332323028555329222c226970223a223139322e3136382e38362e3335222c226d6163223a2241412d42422d43432d44442d45452d3035222c2269735f737570706f72745f696f745f636c6f7564223a747275652c226f62645f737263223a2274706c696e6b222c22666163746f72795f64656661756c74223a66616c73652c226d67745f656e63727970745f7363686d223a7b2269735f737570706f72745f6874747073223a66616c73652c22656e63727970745f74797065223a224b4c4150222c22687474705f706f7274223a38302c226c76223a327d2c2270726f746f636f6c5f76657273696f6e223a317d2c226572726f725f636f6465223a307d",
+      "expected": {
+        "device_key": "id:aabbccddee05",
+        "record": {
+          "ip": "192.168.86.35",
+          "name": "TP-Link HS220(US)",
+          "brand": "TP-Link Kasa",
+          "model": "HS220(US)",
+          "kind": "LIGHT_SWITCH",
+          "haDomain": "light",
+          "protocols": [
+            "tplink-klap"
+          ],
+          "access": "NEEDS_ACCOUNT",
+          "details": {
+            "Encryption": "KLAP",
+            "Type": "SMART.KASASWITCH"
+          },
+          "stableId": "aabbccddee05"
+        }
+      }
+    }
+  ]
+}

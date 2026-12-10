@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kid tablet Parents page icon, "Household PIN" (mock-up V3Main, dashieapp_staging .reference/mockups/20261014_kid-tablet-parents-page/). Tinted where used. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,15a4,4 0,1 1,-8 0a4,4 0,1 1,8 0z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M11,12L19,4M16,7l2.5,2.5"/>
+</vector>

@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kid tablet Parents page (KidTabletParentSchema says what is on it; KidTabletParentSettings binds it). John 10-14:
+     navy, the kid pages' white tiles, 3 x 2, Exit bottom right; inside Settings' usual card. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/kidparent_navy"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="14dp">
+
+    <!-- Header: back · 🔒 Parents · (chip) Done -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp">
+
+        <ImageButton
+            android:id="@+id/kidparentBack"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="@drawable/kidparent_back_bg"
+            android:contentDescription="Back"
+            android:paddingEnd="2dp"
+            android:paddingBottom="3dp"
+            android:src="@drawable/ic_kidparent_back"
+            android:tint="@color/kidparent_text" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_kidparent_lock"
+                android:tint="@color/kidparent_yellow" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/fredoka_bold"
+                android:text="Parents"
+                android:textColor="@color/kidparent_on_navy"
+                android:textSize="26sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center_vertical"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/kidparentChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/kidparent_chip_bg"
+                android:drawableStart="@drawable/ic_kidparent_lock"
+                android:drawablePadding="6dp"
+                android:drawableTint="@color/kidparent_locked"
+                android:fontFamily="@font/fredoka_bold"
+                android:gravity="center_vertical"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/kidparent_locked"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/kidparentDone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/kidparent_done_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fredoka_bold"
+                android:paddingStart="20dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="23dp"
+                android:paddingBottom="10dp"
+                android:text="Done"
+                android:textColor="@color/kidparent_on_navy"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- The quiet "who uses this tablet" line (John 10-14: rarely changed, so not big). -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/kidparent_strip_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/kidparentAvatar"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/kidparent_avatar_bg"
+            android:fontFamily="@font/fredoka_bold"
+            android:gravity="center"
+            android:textColor="@color/kidparent_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/kidparentWho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/fredoka_bold"
+            android:maxLines="1"
+            android:textColor="@color/kidparent_on_navy_soft"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/kidparentChange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/kidparent_change_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/fredoka_bold"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
+            android:text="Change"
+            android:textColor="@color/kidparent_on_navy"
+            android:textSize="15sp" />
+
+        <!-- John 10-15: "a way for the parents to update their PIN here" (mock-up V3Main: "Household PIN · Change"). -->
+        <View
+            android:layout_width="2dp"
+            android:layout_height="26dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:background="@color/kidparent_strip_border" />
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginEnd="8dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_kidparent_key"
+            android:tint="@color/kidparent_on_navy_muted" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:fontFamily="@font/fredoka_bold"
+            android:text="Household PIN"
+            android:textColor="@color/kidparent_on_navy_muted"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/kidparentPinChange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/kidparent_change_bg"
+            android:clickable="true"
+            android:contentDescription="Change the household PIN"
+            android:focusable="true"
+            android:fontFamily="@font/fredoka_bold"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
+            android:text="Change"
+            android:textColor="@color/kidparent_on_navy"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <!-- Needs attention: the lock can't come back without "Display over other apps". -->
+    <LinearLayout
+        android:id="@+id/kidparentAlert"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/kidparent_alert_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="13dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/kidparentAlertText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/fredoka_bold"
+            android:textColor="@color/kidparent_alert_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/kidparentFix"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/kidparent_fix_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/fredoka_bold"
+            android:paddingStart="18dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="5dp"
+            android:text="Fix"
+            android:textColor="@color/kidparent_text"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- The tiles in two rows, filled by KidTabletParentFragment from KidTabletParentSchema.Page.rows (item_kid_parent_tile):
+         family app with the lock 3 + 2, without it 2 + 2 (John 10-15, mock-ups V3Main / V3NoLock); Dashie Kids 2 + 3, or
+         1 + 3 without the lock (John 10-26). -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- Dashie Kids only: "Add/Edit Tasks & Rewards" (KidTabletParentSchema.TASKS_ROW); GONE elsewhere. -->
+        <LinearLayout
+            android:id="@+id/kidparentRowTasks"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:visibility="gone" />
+
+        <Space
+            android:id="@+id/kidparentRowTasksGap"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/kidparentRowTop"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <Space android:layout_width="match_parent" android:layout_height="12dp" />
+
+        <LinearLayout
+            android:id="@+id/kidparentRowBottom"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/kidparentFooter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="@font/fredoka_bold"
+        android:gravity="center"
+        android:textColor="@color/kidparent_on_navy_muted"
+        android:textSize="15sp" />
+
+    <!-- Dashie Kids only (D-492): "Privacy policy · Terms of service" (KidTabletParentSchema.LEGAL_ROW), filled by the
+         fragment; each link goes through openExternal, so the parent PIN is asked every time. GONE elsewhere. -->
+    <LinearLayout
+        android:id="@+id/kidparentLegal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone" />
+</LinearLayout>

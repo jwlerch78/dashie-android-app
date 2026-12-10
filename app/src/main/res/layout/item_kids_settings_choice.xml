@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SettingsAppearance.KIDS_CARD's item_settings_choice: the SAME ids. Navy selected segment, as the mock-up (XKBuSCyvqyxU1gvQBZqk7x v11). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="58dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="12dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/fredoka_bold"
+            android:textColor="@color/kidparent_text"
+            android:textSize="18sp"
+            tools:text="Dad's work" />
+
+        <TextView
+            android:id="@+id/tvSublabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/kidparent_subtext"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:visibility="visible"
+            tools:text="Winston's own calendar" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:orientation="horizontal"
+        android:background="@drawable/kids_settings_choice_group_bg"
+        android:padding="2dp">
+        <TextView
+            android:id="@+id/choice0"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/kids_settings_choice_segment_bg"
+            android:textColor="@color/kids_settings_choice_segment_text"
+            android:textSize="14sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+        <TextView
+            android:id="@+id/choice1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/kids_settings_choice_segment_bg"
+            android:textColor="@color/kids_settings_choice_segment_text"
+            android:textSize="14sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+        <TextView
+            android:id="@+id/choice2"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:background="@drawable/kids_settings_choice_segment_bg"
+            android:textColor="@color/kids_settings_choice_segment_text"
+            android:textSize="14sp"
+            android:fontFamily="@font/fredoka_bold"
+            android:focusable="true"
+            android:clickable="true"
+            android:maxLines="1"
+            tools:text="Shown" />
+    </LinearLayout>
+
+</LinearLayout>

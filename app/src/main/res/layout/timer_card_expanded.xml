@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Running timer — the NOTIFICATION FORMAT (John, 2026-09-23).
+
+  His words: *"In dark mode it's still very hidden and i think should be larger and more central.
+  I think that we should use the notification format as the timer unless the user minimizes it
+  into the floating timer."*
+
+  So a running timer is now the same 440dp card as "TIMER STARTED" and the alarm — icon, eyebrow,
+  name, a large read-across-the-room time — and there are TWO states, not three: this, or the
+  floating pill once minimized. The old 360dp corner card is gone. It was dark-on-dark at the edge
+  of a dark dashboard, which is exactly the "very hidden" John is describing.
+
+  ⚠️ ONE JUDGMENT CALL, and it is a one-line revert if wrong: NO SCRIM. The "TIMER STARTED" card
+  dims the dashboard because it is modal for ~3 seconds. This card lives for the whole timer, and a
+  70% black scrim over the dashboard for five minutes would make the rest of the screen unusable —
+  "make the timer easier to see" cannot mean "hide everything else". So this is the notification
+  card's LOOK on the dashboard, not its modality. If John wants the dim too, it is
+  AlertCardChrome.applyScrim on the container.
+
+  📌 Sizes are AlertCardChrome's (440dp, radius 24, 32/36 padding, 52dp icon, 16sp eyebrow, 30sp
+  name) so the three timer surfaces stay one card at one size. The time is the design's start-card
+  size (88sp) — this is the number the card exists to show.
+
+  Colors come from TimerCardRenderer.Palette; see the note there.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/timer_card_content"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:elevation="16dp"
+    android:outlineProvider="background">
+
+    <!-- Content box. The padding lives HERE, not on the root, so the progress bar below can be
+         full-bleed without negative margins. ⚠️ It was written with negative margins first, and
+         rendering it showed the bar pushed OUTSIDE the root's measured height and clipped away —
+         a child with negative margins can extend past its parent's measured bounds. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="36dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="36dp"
+        android:paddingBottom="24dp">
+
+    <!-- Header row (John, 2026-09-23): *"We should move 'Timer 1' to the right of the timer icon
+         and put 2 min below it."* The slot and the duration were one centred "TIMER 1 · 5 MIN"
+         eyebrow; they are now a two-line block beside the icon. `center_vertical` is what puts the
+         icon level with that block rather than level with its first line. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:id="@+id/timer_icon"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:contentDescription="Timer"
+            android:src="@drawable/ic_stopwatch" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:orientation="vertical">
+
+            <!-- The slot: "TIMER 1". Carries the slot, so the corner badge is not needed. -->
+            <TextView
+                android:id="@+id/timer_eyebrow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.08"
+                android:text="TIMER 1"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <!-- The duration it was set for: "5 MIN". Quieter than the slot - it is context for
+                 the counting number below, not a second heading. -->
+            <TextView
+                android:id="@+id/timer_duration"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.06"
+                android:text="5 MIN"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- The user's name for it ("PASTA"). GONE when the timer is unnamed. -->
+    <TextView
+        android:id="@+id/timer_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="2"
+        android:text="PASTA"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/timer_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="22dp"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:letterSpacing="-0.01"
+        android:text="5:00"
+        android:textSize="88sp"
+        android:textStyle="bold" />
+
+    <!-- Ruling 1 survives the resize: one row, three equal labeled cells.
+         Icon ABOVE the label (John, 2026-09-23: *"i want th button icons above the icons. i just
+         wanted less space between the icon and the text so everything sat more vertically
+         centered."*). drawablePadding is 0 because the gap you SEE is not this attribute - every
+         icon is a 24dp box with the glyph centred inside it, so each carries its own transparent
+         margin: ~4dp under ic_pause/ic_close, ~10dp under ic_minimize's 2-unit dash. That is also
+         why the three buttons looked unevenly spaced rather than uniformly loose. -->
+    <LinearLayout
+        android:id="@+id/timer_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/timer_pause_resume"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:contentDescription="Pause"
+            android:drawableTop="@drawable/ic_pause"
+            android:drawablePadding="0dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/timer_pause"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/timer_cancel"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:clickable="true"
+            android:contentDescription="Cancel"
+            android:drawableTop="@drawable/ic_close"
+            android:drawablePadding="0dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/timer_cancel"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/timer_minimize"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:clickable="true"
+            android:contentDescription="Minimize"
+            android:drawableTop="@drawable/ic_minimize"
+            android:drawablePadding="0dp"
+            android:focusable="true"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/timer_minimize"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- DRAINS: starts full and empties as the timer runs down (John, 2026-09-23).
+         Full-bleed, clipped to the card's radius by clipToOutline in the renderer. -->
+    <ProgressBar
+        android:id="@+id/timer_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:max="100" />
+</LinearLayout>

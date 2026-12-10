@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Event Theme chooser (Thread A s196; mock-up 76e84b79).
+     Opened from the header's game-day banner (EventThemeHeaderChooser); since A4 it lists followed teams
+     playing in the next 7 days. The hamburger row that also opened it was removed in a75e5043.
+     Team rows are inflated into popoutEventThemeChoices by EventThemePopout from
+     popout_event_theme_row.xml, in household rank. Same frame as popout_hamburger.xml so it
+     sits in the same place and takes the same runtime theming; its TEXT is smaller (John, 2026-09-14: title 18sp, labels 17sp - EventThemeChooserTextSizeTest). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="286dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sidebar_popout"
+    android:scrollbars="none"
+    android:fillViewport="true">
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="vertical"
+      android:paddingTop="4dp"
+      android:paddingBottom="4dp">
+
+    <!-- "Event Theme" while teams are listed, "Theme" when there are none (John, 2026-09-14). -->
+    <TextView
+        android:id="@+id/popoutEventThemeTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="6dp"
+        android:text="Event Theme"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:id="@+id/popoutEventThemeChoices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <View
+        android:id="@+id/popoutEventThemeOffDivider"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/bg_popout_divider" />
+
+    <!-- The whole day, not one team (O's ruling ②, 2026-09-13): the words say "today". -->
+    <LinearLayout
+        android:id="@+id/popoutEventThemeOff"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@drawable/bg_popout_item"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView
+            android:layout_width="@dimen/event_theme_chip"
+            android:layout_height="@dimen/event_theme_chip"
+            android:src="@drawable/ic_close"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="No theme today" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="No theme today"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" />
+        <!-- Checked while today is off and teams still play (John, 2026-09-13: switch back and forth). -->
+        <ImageView
+            android:id="@+id/popoutEventThemeOffCheck"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_check"
+            android:contentDescription="Current"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Shown only while an OCCASION birthday is painted (John, 2026-10-08; payload key `occasion`,
+         EventThemeOccasion). TODAY only: an annual birthday stays armed for next year. -->
+    <LinearLayout
+        android:id="@+id/popoutEventThemeClearBirthday"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@drawable/bg_popout_item"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+        <ImageView
+            android:layout_width="@dimen/event_theme_chip"
+            android:layout_height="@dimen/event_theme_chip"
+            android:src="@drawable/ic_close"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Clear birthday theme" />
+        <TextView
+            android:id="@+id/popoutEventThemeClearBirthdayLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Clear birthday theme"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <!-- ALWAYS present (John via O -33, 2026-09-14): opens Settings → Display → Theme. -->
+    <LinearLayout
+        android:id="@+id/popoutEventThemeChangeTheme"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:background="@drawable/bg_popout_item"
+        android:clickable="true"
+        android:focusable="true">
+        <ImageView
+            android:layout_width="@dimen/event_theme_chip"
+            android:layout_height="@dimen/event_theme_chip"
+            android:src="@drawable/ic_settings"
+            android:layout_marginEnd="12dp"
+            android:contentDescription="Change default theme" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Change default theme"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+  </LinearLayout>
+</ScrollView>

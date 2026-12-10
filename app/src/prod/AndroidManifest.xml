@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  🔴 PLAY-STORE-ONLY MANIFEST OVERLAY. Merged over src/main/AndroidManifest.xml for the `prod`
+  flavor and ONLY that flavor. `prod` is the Play flavor; `amazon`, `sideload`, `firetv`, `staging`
+  and `local` are separate flavors on the same dimension and are untouched by this file.
+
+  WHY IT EXISTS — John, 2026-10-12, verbatim:
+    "our plan was to keep those permissions out of the playstore build because i need time to make
+     the video and we think it might be rejected this time"
+
+  WHAT HAPPENED: 1.1.8 vc378 was ACCEPTED and uploaded, then failed at commitEditForComDotDashieapp
+  with a 403: "You must let us know whether your app uses any Foreground Service permissions."
+  MEASURED against 5371b3fec (the 1.1.7 store cut that reached Play PRODUCTION on 2026-10-09),
+  1.1.8 adds exactly three permissions and one service:
+      + android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
+      + android.permission.FOREGROUND_SERVICE_LOCATION      <- the one that draws a video request
+      + android.permission.BLUETOOTH_CONNECT
+      + .halite.bluetooth.HaBleScannerService (connectedDevice|location)
+  Six FGS permissions and three FGS services ALREADY shipped in 1.1.7 and are deliberately left
+  alone here. ⚠️ So "foreground services" are NOT new to this release — the declared FGS permission
+  SET changed, which is what re-opens Play's declaration form. Do not "fix" this by removing the
+  other six; they are long-shipped and declared.
+
+  ⚠️ THIS FILE IS HALF OF THE MECHANISM. The other half is
+  buildConfigField("Boolean", "BLUETOOTH_HA_ENABLED", "false") in the `prod` flavor. Removing the
+  permissions WITHOUT that flag would ship a Play build that crashes: HaBleScannerService.sync()
+  starts the service whenever (enabled && webhookUrl && permitted), and while the
+  startForegroundService CALL is wrapped in runCatching, the startForeground() inside the service
+  is not — so a Play user who switched Bluetooth-for-HA on would hit a SecurityException for an FGS
+  type the app no longer declares. Never land one half of this pair.
+
+  REVERSING IT (when John has made the video and answered Play's form): delete this file and set
+  BLUETOOTH_HA_ENABLED back to true in the `prod` flavor. Nothing else is channel-specific.
+
+  GATE: scripts/check-play-fgs-surface.py reads the BUILT prod artifact, because manifest-merger
+  behaviour is not provable from source — a tools:node="remove" that silently matches nothing leaves
+  the permission in the APK and changes no file here.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- The two FGS type permissions new in 1.1.8. Removed, not merely unused: Play reads the
+         DECLARED set, so leaving them in and not starting the service would still re-open the form. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_LOCATION"
+        tools:node="remove" />
+
+    <!-- BLUETOOTH_CONNECT is also new in 1.1.8 and only the BLE scanner needs it.
+         ⚠️ BLUETOOTH_SCAN and ACCESS_FINE_LOCATION are NOT removed: both shipped in 1.1.7 and are
+         used by other features, so removing them would change behavior Play has already approved. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT"
+        tools:node="remove" />
+
+    <!-- The service node itself. A declared <service> whose foregroundServiceType permission is
+         absent is exactly the inconsistency the merger and Play both object to.
+         🔴 IT MUST BE NESTED IN <application>. A <service> placed at the manifest root matches
+         NOTHING and tools:node="remove" then silently does nothing — measured 2026-10-12: the three
+         permissions above were removed correctly while the service survived into the merged
+         manifest, with no warning from the merger and no file changed. That silence is the whole
+         reason check-play-fgs-surface.py reads the built artifact instead of this source. -->
+    <application>
+        <service
+            android:name=".halite.bluetooth.HaBleScannerService"
+            tools:node="remove" />
+    </application>
+</manifest>

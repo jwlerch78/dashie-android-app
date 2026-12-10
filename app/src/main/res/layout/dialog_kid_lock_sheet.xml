@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The kid lock's UNLOCK screen (KidLockSheet says what is on it; KidLockSheetDialog binds it). John 10-15: the lock is
+     a toggle ("Lock Dashie"), and this comes up when a parent taps it while locked: Unlock, the durations, Lock again now.
+     Look: mock-up V3LockSheet without its Off/Always switch (dashieapp_staging .reference/mockups/20261014_kid-tablet-
+     parents-page/). One look in both themes, like the Parents page. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/kidlock_sheet_bg"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="30dp"
+        android:paddingBottom="26dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_kidparent_lock"
+                android:tint="@color/kidparent_locked" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/fredoka_bold"
+                android:text="Unlock Dashie"
+                android:textColor="@color/kidparent_text"
+                android:textSize="24sp" />
+
+            <TextView
+                android:id="@+id/kidlockStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/kidparent_chip_bg"
+                android:fontFamily="@font/fredoka_bold"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:textColor="@color/kidparent_locked"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- "Display over other apps" is off: the lock can't come back (KidLockOverlayNeed). -->
+        <LinearLayout
+            android:id="@+id/kidlockOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/kidparent_alert_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="14dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="12dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/kidlockOverlayText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/fredoka_bold"
+                android:textColor="@color/kidparent_alert_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/kidlockAllow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/kidparent_fix_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fredoka_bold"
+                android:paddingStart="16dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="5dp"
+                android:text="Allow"
+                android:textColor="@color/kidparent_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/kidlockUnlockSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <LinearLayout
+                android:id="@+id/kidlockUnlockNow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/kidlock_unlock_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="14dp">
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_kidlock_open"
+                    android:tint="@color/kidparent_on_navy" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fredoka_bold"
+                        android:text="Unlock for now"
+                        android:textColor="@color/kidparent_on_navy"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/kidlockUnlockNowDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/fredoka_bold"
+                        android:textColor="@color/kidlock_unlock_sub"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- The fixed durations, one pill each (KidLockSheetDialog fills it). -->
+            <LinearLayout
+                android:id="@+id/kidlockDurations"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal" />
+
+            <TextView
+                android:id="@+id/kidlockLockAgain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/kidlock_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/fredoka_bold"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp"
+                android:text="Lock again now"
+                android:textColor="@color/kidparent_locked"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/kidlockClose"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/kidlock_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/fredoka_bold"
+            android:paddingStart="18dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="7dp"
+            android:textColor="@color/kidparent_alert_text"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Amazon Appstore IAP — the manifest half of the integration.
+
+  🔴 WHY THIS FILE EXISTS (2026-09-03, N s5). The Appstore SDK is a **JAR**
+  (com.amazon.device:amazon-appstore-sdk:3.0.9), not an AAR. A JAR contributes NO manifest,
+  so it cannot declare its own components the way an AAR would — and nothing in this repo
+  declared them either. Without the receiver below, PurchasingService calls go out and the
+  responses are never delivered: no product data, no purchase result, no callback. The
+  purchase dialog would sit there looking correct and never resolve.
+
+  It is scoped to the `amazon` flavor deliberately. Declaring a receiver for a class that is
+  only on the amazon classpath would leave every other flavor advertising a component it
+  cannot instantiate.
+
+  Found because the release artifact failed the leg-3 dex assertion and the manifest check
+  that followed it showed ZERO com.amazon references in either build type — so this was
+  never working, in debug either. The dex marker was a COMPONENT check ("the SDK is on the
+  classpath"); this is the other half of the OUTCOME ("a purchase response can reach us").
+-->
+<!--
+  🔴 THE SECOND HALF OF THE SAME DEFECT, found 2026-09-06 (N s8) on the tablet.
+
+  The note above says a JAR contributes no manifest, so nothing declares what the SDK
+  needs. That was applied to the RECEIVER and stopped there. It is equally true of
+  PACKAGE VISIBILITY, and that half was never declared:
+
+  This app targets SDK 36, so Android 11+ visibility filtering is in force. A package
+  we do not declare simply does not exist as far as our process is concerned —
+  PackageManager resolves it to null. The Appstore SDK resolves com.amazon.venezia
+  (or, in sandbox, com.amazon.sdktestclient) to bind its purchasing responder, gets
+  null, and throws from inside its own framework:
+
+      E AmazonIapSeam: DROP: the Amazon Appstore SDK refused registerListener …
+      java.lang.NullPointerException
+          at com.amazon.android.framework.h.h.e     ← Amazon's framework
+          at com.amazon.device.iap.PurchasingService.registerListener
+          at …SubscribeUi.showPurchaseSubscriptionFlow
+
+  Measured on GN43T4035025014Q 2026-09-06 07:47:54 and again at 07:57:03 — identical
+  throw with App Tester STOPPED and then RUNNING-AND-PERMITTED, which is what ruled the
+  App Tester's own state out as the cause. The merged manifest of the walk artifact
+  (da296f9d…) was then read with aapt: its <queries> block holds the TTS packages,
+  LAUNCHER, HOME and LEANBACK_LAUNCHER, and NOTHING from Amazon.
+
+  ⚠️ This is why the purchase chain has never once been observed working, on any device.
+  It is not a sandbox or a sideload artefact: com.amazon.venezia is filtered from a real
+  Appstore customer's build by exactly the same rule.
+
+  Scoped to the amazon flavor for the same reason the receiver is: no other flavor has
+  any business declaring visibility of the Appstore. Declaring a package that is not
+  installed is a no-op, so the sandbox entry is harmless in the submission artifact.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <!-- The Appstore itself — the live purchasing responder on a customer device. -->
+        <package android:name="com.amazon.venezia" />
+        <!-- Amazon App Tester — the SANDBOX responder. Without this, sandbox testing
+             fails in exactly the same way as production, which is what made this
+             defect look like a test-rig problem for three sessions. -->
+        <package android:name="com.amazon.sdktestclient" />
+    </queries>
+
+    <application>
+        <receiver
+            android:name="com.amazon.device.iap.ResponseReceiver"
+            android:permission="com.amazon.inapp.purchasing.Permission.NOTIFY"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.amazon.inapp.purchasing.NOTIFY" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

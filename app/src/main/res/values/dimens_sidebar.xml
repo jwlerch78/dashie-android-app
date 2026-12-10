@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Event Theme chooser's colour chip (row + the two fixed rows). Kotlin reads the same value to size the
+         secondary-colour stripe (EventThemePopout.paintChip), so the chip has ONE size and Kotlin carries no second copy of it. -->
+    <dimen name="event_theme_chip">27dp</dimen>
+</resources>

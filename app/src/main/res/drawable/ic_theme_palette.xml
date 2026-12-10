@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Theme (a painter's palette): the hamburger submenu's Theme row, John 2026-10-18.
+     Stroked outline + three filled swatch dots, to sit with the other 24dp white line icons in
+     popout_hamburger.xml (ic_pin, ic_lock, ic_sleep). Deliberately NOT ic_light_dark_mode, which
+     means light/dark specifically and is already the brightness popout's appearance toggle. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12,3.3c-4.9,0 -8.7,3.7 -8.7,8.4 0,4.7 3.8,8.4 8.7,8.4 1.5,0 2.3,-0.9 2.3,-2 0,-1.7 -1.7,-2.1 -1.7,-3.4 0,-1.1 0.9,-1.9 2.1,-1.9h1.4c2.8,0 4.6,-1.9 4.6,-4.4 0,-3.2 -3.8,-5.1 -8.7,-5.1z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.4,9.6m-1.35,0a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,7.5m-1.35,0a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M15.6,9.6m-1.35,0a1.35,1.35 0,1 0,2.7 0a1.35,1.35 0,1 0,-2.7 0z" />
+</vector>

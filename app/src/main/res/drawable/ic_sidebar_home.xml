@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dashie Kids "Home" on the kid strip (KS, John 10-20: the kid home screen; mock-up 2NmTH5nq9pMHbKDcVdAoSX). House
+     sidebar convention: 24dp viewport, white stroke 2, round caps and joins, tinted at runtime. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M3.5,11L12,4.2L20.5,11M5.5,9.6V20H18.5V9.6M10,20V14.5H14V20" />
+</vector>

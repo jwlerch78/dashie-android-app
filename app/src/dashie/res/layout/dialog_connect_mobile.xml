@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Connect to Mobile dialog — TV-side QR launcher for the public Console.
+     User scans QR on phone → lands on dashieapp.com/hub → signs in normally.
+     Cloned from dialog_purchase_voice.xml, simplified (no buttons beyond
+     Cancel — there's no TV browser surface that makes sense here).
+
+     🔴 THE DEFAULT SUBTITLE IS DELIBERATELY NOT "…to manage your account"
+     (row 151, 2026-09-04, John's option A). Amazon's Monetization policy forbids
+     directing customers to another payment method "including hyperlinks or QR code",
+     and account management is where billing lives — so that wording shipped in the
+     artifact Amazon rejected.
+
+     ⚠️ Unlike the subscribe QR, this dialog could NOT simply be removed on amazon —
+     but NOT for the reason first recorded here (corrected same day, on re-derivation):
+
+       * these DEFAULTS are amazon-UNREACHABLE. HamburgerPopout.kt:109 hides the
+         Connect-to-Mobile item when `BuildConfig.FLAVOR == "amazon"`, and the bare
+         `showConnectMobile()` on that path is the only caller that uses them. So no
+         amazon user has ever SEEN this title or subtitle.
+       * the LAYOUT, however, is very much amazon-reachable — via `showManageAccount()`
+         from the trial-expired modal (TrialExpiredOverlayManager.kt:233, commented
+         there as "also the Amazon IAP-compliant path"), which inflates this file with
+         its own title and subtitle overrides.
+
+     ⇒ Deleting the layout would have broken the IAP-compliant account path, so the
+     reword was still right; and the string still had to go regardless of reachability,
+     because the policy names the ARTIFACT, not the screen.
+
+     Every OTHER caller passes overrides, so this title/subtitle pair is used by that
+     one (non-amazon) sidebar path. The title matches the sidebar entry's own label in
+     popout_hamburger.xml; the subtitle is the pairing copy already established as
+     legitimate (it describes opening the app, not paying for it).
+     Keep this wording free of purchase/billing/account-management verbs. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/dialog_background"
+        android:padding="24dp"
+        android:gravity="center">
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/dialogTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Connect to Mobile"
+            android:textSize="20sp"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/dialogSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Scan with your phone to open Dashie"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- QR Code -->
+        <ImageView
+            android:id="@+id/imageQrCode"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="Account QR Code"
+            android:scaleType="fitCenter" />
+
+        <!-- URL Caption (plain-text fallback if QR can't be scanned) -->
+        <TextView
+            android:id="@+id/textUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="dashieapp.com"
+            android:textSize="13sp"
+            android:textColor="@color/link_color"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Cancel Button (focused by default — only action on TV remote) -->
+        <Button
+            android:id="@+id/buttonCancel"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="Cancel"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:textAllCaps="false"
+            android:background="@drawable/button_border" />
+
+    </LinearLayout>
+
+</ScrollView>
